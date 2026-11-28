@@ -63,6 +63,29 @@ Ce modele RankUp est distinct du modele.py TabM ; les commandes originales du
 README continuent d'entrainer ou predire TabM. Les resultats sur EmoBank ne
 garantissent pas les performances de transfert vers les discours parlementaires.
 
+Comparaison TabM / RankUp :
+  .venv\Scripts\python compare_models.py
+
+Par defaut, le script lit les predictions OOF des deux dossiers de modeles et
+calcule CCC de Lin, MAE, RMSE et Spearman contre les annotations EmoBank, apres
+alignement strict sur id et target et moyenne des graines. Il compare aussi les
+fichiers tabm_predictions.csv et predictions_rankup.csv : ces scores sont des
+mesures d'accord entre les deux modeles, pas des metriques d'exactitude, car le
+test parlementaire n'a pas de vraies etiquettes disponibles localement. Les
+sorties sont enregistrees dans comparison/.
+
+Experience TabM + ARC + FixMatch :
+  .venv\Scripts\python tabm_arc_experiment.py train --output models_tabm_arc_fixmatch
+  .venv\Scripts\python tabm_arc_experiment.py predict --models models_tabm_arc_fixmatch --output predictions_tabm_arc_fixmatch.csv
+
+Cette experience garde le backbone et la perte de regression TabM (MSE+CCC),
+ajoute une tete ARC partagee et utilise x_train_final.csv comme donnees non
+annotees pour FixMatch. Les checkpoints et predictions OOF sont separes de
+ceux de TabM standard. Comparer les exports OOF avec compare_models.py en
+passant --rankup-oof models_tabm_arc_fixmatch/oof_predictions.csv et un
+dossier --output distinct. Les metriques OOF EmoBank mesurent la generalisation
+intra-EmoBank, pas la performance garantie sur les discours parlementaires.
+
 Donnees derivees d'EmoBank : https://github.com/JULIELab/EmoBank
 Version utilisee : 248ce2a43e165a66d31aeaed83cff9641d6654e0
 Les conditions de licence des donnees sources restent applicables.
