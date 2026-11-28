@@ -1,1 +1,6 @@
 data/
+tabm_minimal/comparison*
+tabm_minimal/models*
+*.csv 
+*.xlsx
+__pycache__
