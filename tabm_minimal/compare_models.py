@@ -53,8 +53,9 @@ def read_oof(path: Path, model_name: str) -> pd.DataFrame:
     return collapsed
 
 
-def compare_oof(tabm_path: Path, rankup_path: Path) -> pd.DataFrame:
-    tabm, rankup = read_oof(tabm_path, "TabM"), read_oof(rankup_path, "RankUp")
+def compare_oof(tabm_path: Path, rankup_path: Path,
+                baseline_name: str = "TabM", candidate_name: str = "RankUp") -> pd.DataFrame:
+    tabm, rankup = read_oof(tabm_path, baseline_name), read_oof(rankup_path, candidate_name)
     key = ["id", "target"]
     if set(map(tuple, tabm[key].to_numpy())) != set(map(tuple, rankup[key].to_numpy())):
         raise ValueError("TabM and RankUp OOF rows do not have identical ID/target coverage.")
@@ -66,33 +67,34 @@ def compare_oof(tabm_path: Path, rankup_path: Path) -> pd.DataFrame:
         part = joined[joined.target == target]
         if part.empty:
             continue
-        for name, col in (("TabM", "prediction_tabm"), ("RankUp", "prediction_rankup")):
+        for name, col in ((baseline_name, "prediction_tabm"), (candidate_name, "prediction_rankup")):
             rows.append({"target": target, "model": name, "n": len(part), **metrics(part.actual_tabm.to_numpy(), part[col].to_numpy())})
-        rows.append({"target": target, "model": "RankUp_minus_TabM", "n": len(part),
+        rows.append({"target": target, "model": f"{candidate_name}_minus_{baseline_name}", "n": len(part),
                      "CCC": np.nan, "MAE": float(np.mean(np.abs(part.prediction_rankup-part.prediction_tabm))),
                      "RMSE": float(np.sqrt(np.mean((part.prediction_rankup-part.prediction_tabm)**2))),
                      "Spearman": float(spearmanr(part.prediction_tabm, part.prediction_rankup).statistic)})
     return pd.DataFrame(rows)
 
 
-def compare_submissions(tabm_path: Path, rankup_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+def compare_submissions(tabm_path: Path, rankup_path: Path,
+                        baseline_name: str = "TabM", candidate_name: str = "RankUp") -> tuple[pd.DataFrame, pd.DataFrame]:
     tabm, rankup = pd.read_csv(tabm_path), pd.read_csv(rankup_path)
     for name, frame in (("TabM", tabm), ("RankUp", rankup)):
         if "id" not in frame or frame.id.isna().any() or frame.id.duplicated().any():
             raise ValueError(f"{name} submission requires unique, nonmissing IDs")
-    tabm = tabm.rename(columns={SUBMISSION_COLUMNS[t]: t+"_tabm" for t in TARGETS})
-    rankup = rankup.rename(columns={SUBMISSION_COLUMNS[t]: t+"_rankup" for t in TARGETS})
+    tabm = tabm.rename(columns={SUBMISSION_COLUMNS[t]: t+"_baseline" for t in TARGETS})
+    rankup = rankup.rename(columns={SUBMISSION_COLUMNS[t]: t+"_candidate" for t in TARGETS})
     joined = tabm.merge(rankup, on="id", validate="one_to_one")
     if len(joined) != len(tabm) or len(joined) != len(rankup):
         raise ValueError("TabM and RankUp submission IDs differ.")
     agreement, distribution = [], []
     for target in TARGETS:
-        left, right = joined[target+"_tabm"].to_numpy(), joined[target+"_rankup"].to_numpy()
+        left, right = joined[target+"_baseline"].to_numpy(), joined[target+"_candidate"].to_numpy()
         if not np.isfinite(left).all() or not np.isfinite(right).all():
             raise ValueError("Submissions contain nonfinite predictions.")
         # These metrics describe agreement between predictions, not accuracy.
         agreement.append({"target": target, "n": len(joined), **metrics(left, right)})
-        for model, values in (("TabM", left), ("RankUp", right)):
+        for model, values in ((baseline_name, left), (candidate_name, right)):
             distribution.append({"target": target, "model": model, "n": len(values),
                 "mean": float(values.mean()), "std": float(values.std()),
                 "q05": float(np.quantile(values,.05)), "q25": float(np.quantile(values,.25)),
@@ -108,15 +110,18 @@ def main() -> None:
     parser.add_argument("--rankup-oof", type=Path, default=base/"models_rankup/oof_predictions.csv")
     parser.add_argument("--tabm-submission", type=Path, default=base/"tabm_predictions.csv")
     parser.add_argument("--rankup-submission", type=Path, default=base/"predictions_rankup.csv")
+    parser.add_argument("--baseline-name", default="TabM")
+    parser.add_argument("--candidate-name", default="RankUp")
     parser.add_argument("--output", type=Path, default=base/"comparison")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    oof = compare_oof(args.tabm_oof, args.rankup_oof)
+    oof = compare_oof(args.tabm_oof, args.rankup_oof, args.baseline_name, args.candidate_name)
     oof.to_csv(args.output/"oof_metrics.csv", index=False)
     print("OOF scores contre les labels EmoBank (prédictions moyennées sur les graines):")
     print(oof.to_string(index=False))
     if args.tabm_submission.exists() and args.rankup_submission.exists():
-        agreement, dist = compare_submissions(args.tabm_submission, args.rankup_submission)
+        agreement, dist = compare_submissions(args.tabm_submission, args.rankup_submission,
+                                               args.baseline_name, args.candidate_name)
         agreement.to_csv(args.output/"submission_agreement.csv", index=False)
         dist.to_csv(args.output/"submission_distributions.csv", index=False)
         print("\nAccord entre soumissions parlementaires (pas une mesure d'exactitude):")
