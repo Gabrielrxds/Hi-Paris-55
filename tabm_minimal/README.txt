@@ -47,6 +47,22 @@ strictement, sans perdre silencieusement des lignes. Les vrais labels doivent
 etre normalises sur [0,1]. CCC de Lin (a maximiser), MAE, RMSE et Spearman.
 y_test_zero.csv est uniquement un gabarit : il ne permet pas d'evaluer le test.
 
+RankUp/ARC (prototype tabulaire, sans RDA) :
+  .venv\Scripts\python rankup_model.py train --unlabeled x_train_final.csv --output models_rankup
+  .venv\Scripts\python rankup_model.py predict --models models_rankup --input "CHEMIN/x_test_final.csv" --template "CHEMIN/y_test_zero.csv" --output predictions_rankup.csv
+
+Cette implementation ajoute une tete ARC a deux logits au reseau MLP partage
+avec la regression, et entraine les deux sorties conjointement. Quand
+--unlabeled est fourni, les lignes sans labels sont exploitees par la perte
+FixMatch de l'ARC sur des perturbations faibles/fortes des features. Sans cet
+argument, seule la perte ARC supervisee est active. Les 214 features sont
+conservees. Les checkpoints incluent les normalisations, la configuration et
+les predicteurs OOF ; le CSV de prediction garde les IDs du gabarit dans le
+meme ordre. Utiliser un nouveau dossier --output si les reglages changent.
+Ce modele RankUp est distinct du modele.py TabM ; les commandes originales du
+README continuent d'entrainer ou predire TabM. Les resultats sur EmoBank ne
+garantissent pas les performances de transfert vers les discours parlementaires.
+
 Donnees derivees d'EmoBank : https://github.com/JULIELab/EmoBank
 Version utilisee : 248ce2a43e165a66d31aeaed83cff9641d6654e0
 Les conditions de licence des donnees sources restent applicables.
