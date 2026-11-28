@@ -1,0 +1,52 @@
+TabM minimal - Python 3.13 (CPU)
+
+Ce dossier est autonome. Aucun import depuis le projet d'origine.
+Il contient seulement le code, les dependances et le Parquet d'entrainement.
+Les gros CSV du challenge et les modeles deja entraines ne sont pas copies.
+
+Installation, depuis ce dossier :
+  python -m venv .venv
+  .venv\Scripts\python -m pip install -r requirements.txt
+
+Reentrainement et validation :
+  .venv\Scripts\python model.py train --output models
+
+Le Parquet contient les 8 062 lignes officielles train d'EmoBank, dans
+l'ordre d'origine, les 214 features (y compris !), les labels normalises
+sur [0,1] et les groupes documentaires relies par les textes dupliques.
+Les splits officiels dev/test ne sont pas utilises.
+
+Protocole conserve : 5 plis GroupKFold, arret anticipe sur des documents
+internes reserves, graines 42/17/73, puis reentrainement sur tout le train
+de chaque pli. 15 modeles par cible. Deux blocs de 64, 8 membres TabM,
+dropout 0.30, AdamW weight_decay 0.01, lr 0.001, batch 1024, 100 epoques
+maximum, patience 15. Perte : 0.5 MSE standardisee + 0.5 (1-CCC), calculee
+par membre. Normalisations apprises uniquement sur les lignes permises.
+
+Resultats locaux : models/validation_metrics.csv et models/oof_predictions.csv.
+Reference 3 graines : CCC valence 0.578295, arousal 0.452141.
+Le rechargement reprend les modeles termines si les empreintes correspondent.
+Pour changer les parametres, utiliser un nouveau dossier de sortie.
+La reproductibilite numerique peut varier selon la machine ou les bibliotheques.
+
+Predictions et fichier de soumission depuis un CSV de features :
+  .venv\Scripts\python model.py predict --models models --input "CHEMIN/x_test_final.csv" --template "CHEMIN/y_test_zero.csv" --output predictions.csv
+
+Les 214 features et id doivent deja etre presentes dans le CSV.
+Pas d'extraction de features depuis le texte brut, de clipping ou de recalibrage.
+La prediction est la moyenne des 5 plis x 3 graines, comme la soumission
+signalee a 0.53 en valence et 0.71 en arousal par l'utilisateur.
+Aucune connexion ni soumission automatique a la plateforme.
+
+Evaluation avec de VRAIS labels disponibles :
+  .venv\Scripts\python model.py evaluate --labels vrais_labels.csv --predictions predictions.csv --output scores.csv
+
+Format : id,valence_chunks_weighted_mean,arousal_chunks_weighted_mean
+Les noms courts valence/arousal sont aussi acceptes. Les IDs sont alignes
+strictement, sans perdre silencieusement des lignes. Les vrais labels doivent
+etre normalises sur [0,1]. CCC de Lin (a maximiser), MAE, RMSE et Spearman.
+y_test_zero.csv est uniquement un gabarit : il ne permet pas d'evaluer le test.
+
+Donnees derivees d'EmoBank : https://github.com/JULIELab/EmoBank
+Version utilisee : 248ce2a43e165a66d31aeaed83cff9641d6654e0
+Les conditions de licence des donnees sources restent applicables.
