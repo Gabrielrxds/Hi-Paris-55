@@ -105,9 +105,9 @@ function baseLayout(extra = {}) {
     paper_bgcolor: '#ffffff',
     plot_bgcolor: '#ffffff',
     font: {
-      family: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif',
-      size: 12,
-      color: '#60717d'
+      family: '"Libre Franklin", "Helvetica Neue", Arial, sans-serif',
+      size: 13,
+      color: '#55636d'
     },
     hovermode: 'closest',
     legend: { orientation: 'h', x: 0, xanchor: 'left', y: 1.02, yanchor: 'bottom', font: { size: 11 } },
