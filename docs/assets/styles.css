@@ -298,3 +298,9 @@ th { white-space: normal; vertical-align: bottom; }
 .events-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: 1rem; margin-top: .8rem; }
 .chart-flat { box-shadow: none; }
 @media (max-width: 900px) { .events-layout { grid-template-columns: 1fr; } }
+.stats-row { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 1.2rem; }
+.findings { margin-bottom: 1.4rem; }
+.question-callout { font-size: 1.15rem; font-weight: 650; color: var(--teal-dark); border-left: 3px solid var(--teal); padding-left: .9rem; }
+.takeaway-card { border-left: 4px solid var(--teal); }
+.metric { font-size: 1.3rem; font-weight: 750; color: var(--teal-dark); }
+.method-notes code { font-size: .82rem; }
