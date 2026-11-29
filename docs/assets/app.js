@@ -10,10 +10,10 @@ const SOURCES = {
 const SHORT = { uk_commons: 'UK', us_congress: 'US', assemblee: 'FR Assembly', senat: 'FR Senate' };
 const CHAMBER_COLOR = { uk_commons: '#2f6f97', us_congress: '#d98a24', assemblee: '#0f8b8d', senat: '#8a4f9e' };
 const TARGETS = {
-  V: 'Tone',
-  A: 'Intensity',
-  Vres: 'Tone (adjusted)',
-  Ares: 'Intensity (adjusted)'
+  V: 'Valence',
+  A: 'Arousal',
+  Vres: 'Valence (adjusted)',
+  Ares: 'Arousal (adjusted)'
 };
 const PARLIAMENTS = {
   'Communes (UK)': 'House of Commons (UK)',
@@ -469,7 +469,7 @@ async function renderAnomaliesChart() {
   document.getElementById('anomalies-title').textContent =
     `${SOURCES[source]}: the ${rows.length} unusual months over time`;
   plot('chart-anomalies', traces, baseLayout({
-    title: title('Circles = tone, diamonds = intensity · above the line = higher than usual, below = lower'),
+    title: title('Circles = valence, diamonds = arousal · above the line = higher than usual, below = lower'),
     xaxis: { title: { text: 'Year' }, type: 'date', gridcolor: '#eef1f0' },
     yaxis: { title: { text: 'Typical deviations from usual' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3' },
     shapes: [3, -3].map((z) => ({
@@ -624,7 +624,7 @@ async function renderSeason() {
 
 async function renderNrc() {
   const [gap, semester] = await Promise.all([load('nrc_ecart'), load('nrc_ecart_semestre')]);
-  const labels = ['UK · tone', 'UK · intensity', 'US · tone', 'US · intensity'];
+  const labels = ['UK · valence', 'UK · arousal', 'US · valence', 'US · arousal'];
   const keys = [['uk_commons', 'V'], ['uk_commons', 'A'], ['us_congress', 'V'], ['us_congress', 'A']];
   const find = (src, cible) => gap.find((r) => r.source === src && r.cible === cible);
   plot('chart-nrc-bars', [
@@ -684,8 +684,8 @@ async function renderContrib() {
     hovertemplate: '%{y}<br>%{x:+.2f}‰<extra></extra>'
   }], baseLayout({
     title: title(diff
-      ? 'Words behind the UK − US gap in word-list tone (orange = courtesy formula)'
-      : 'The 12 words that weigh most in word-list tone (orange = courtesy formula)'),
+      ? 'Words behind the UK − US gap in word-list valence (orange = courtesy formula)'
+      : 'The 12 words that weigh most in word-list valence (orange = courtesy formula)'),
     showlegend: false,
     margin: { l: 120, r: 60, t: 60, b: 52 },
     xaxis: { title: { text: 'Contribution (thousandths)' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#9aa7ae' },

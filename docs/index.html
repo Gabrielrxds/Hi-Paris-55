@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Do elections and crises change the tone of parliaments? 1.24 million speeches from Westminster, the US Congress, the French National Assembly and the French Senate.">
-  <title>Parliaments in Perspective — does the tone of debate change when elections or crises come?</title>
+  <meta name="description" content="Do elections and crises change the valence and arousal of parliamentary speech? 1.24 million speeches from Westminster, the US Congress, the French National Assembly and the French Senate.">
+  <title>Parliaments in Perspective — do valence and arousal change when elections or crises come?</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f8b8d'/%3E%3Cpath d='M8 22V10h3l5 8 5-8h3v12h-3v-7l-5 8-5-8v7z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -38,7 +38,7 @@
     <section id="question" class="hero wrap">
       <div class="hero-copy">
         <p class="eyebrow">Our question</p>
-        <h1>When an election approaches or a crisis breaks out, <span>does the tone of a parliament change — and do London, Washington and Paris react the same way?</span></h1>
+        <h1>When an election approaches or a crisis breaks out, <span>do the valence and arousal of parliamentary speech change — and do London, Washington and Paris react the same way?</span></h1>
         <p class="question-lead">We read <strong>1.24 million speeches</strong> from four chambers — the UK House of Commons,
           the US Congress, the French National Assembly and the French Senate — over more than thirty years,
           and followed two simple measures of how they sound, month after month.</p>
@@ -64,22 +64,22 @@
     <section id="measures" class="section wrap">
       <div class="section-head">
         <p class="eyebrow">Our two measures</p>
-        <h2>What we mean by “tone” and “intensity”</h2>
+        <h2>What we mean by valence and arousal</h2>
         <p>Psychologists describe the feeling carried by words along two independent axes. We use the same two,
           scored from 0 to 1 for every speech.</p>
       </div>
       <div class="grid-2">
-        <article class="card measure measure-tone">
-          <h3>Tone</h3>
+        <article class="card measure measure-valence">
+          <h3>Valence</h3>
           <div class="scale"><span>0 · negative</span><i></i><span>1 · positive</span></div>
           <p>How pleasant or unpleasant the words sound. <em>“We welcome this excellent agreement”</em> sits high;
             <em>“This disgraceful failure has hurt families”</em> sits low. Most speeches stay close to the middle (about 0.49–0.51).</p>
         </article>
-        <article class="card measure measure-intensity">
-          <h3>Intensity</h3>
+        <article class="card measure measure-arousal">
+          <h3>Arousal</h3>
           <div class="scale"><span>0 · calm</span><i></i><span>1 · agitated</span></div>
           <p>How calm or worked-up the words sound, whatever their direction. A procedural vote is calm; an outraged
-            protest or an enthusiastic ovation is intense. A speech can be both negative and calm, or positive and intense.</p>
+            protest or an enthusiastic ovation is high in arousal. A speech can be negative and calm, or positive and highly aroused.</p>
         </article>
       </div>
       <p class="caption measure-note">Both scores are estimated from the text by a model we built and trained on
@@ -116,12 +116,12 @@
         <h3>The chambers at a glance</h3>
         <div class="table-scroll">
           <table id="eda-table">
-            <caption class="visually-hidden">Volume, length, punctuation, tone and intensity by chamber</caption>
+            <caption class="visually-hidden">Volume, length, punctuation, valence and arousal by chamber</caption>
             <thead><tr>
               <th scope="col">Chamber</th><th scope="col">Years</th><th scope="col">Speeches</th>
               <th scope="col">Repeated formulas</th><th scope="col">Median length (words)</th>
               <th scope="col">Speeches with “!”</th><th scope="col">Speeches with “?”</th>
-              <th scope="col">Mean tone</th><th scope="col">Mean intensity</th>
+              <th scope="col">Mean valence</th><th scope="col">Mean arousal</th>
             </tr></thead>
             <tbody></tbody>
           </table>
@@ -133,7 +133,7 @@
 
       <div class="grid-3">
         <article class="mini"><h3>Short French interventions</h3><p>A median of 69 words in the Commons and 37 in Congress, but only 12–16 in the French chambers, where many interventions are interjections and points of order.</p></article>
-        <article class="mini"><h3>Exclamation marks</h3><p>A quarter of French speeches contain “!”, against 0.2–0.3% in English. In French, this punctuation alone explains most of the intensity score, so we also show results adjusted for it.</p></article>
+        <article class="mini"><h3>Exclamation marks</h3><p>A quarter of French speeches contain “!”, against 0.2–0.3% in English. In French, this punctuation alone explains most of the arousal score, so we also show results adjusted for it.</p></article>
         <article class="mini"><h3>A sample, not a census</h3><p>310,677 speeches per chamber, drawn by the organisers. Monthly counts show what was sampled, not how much each chamber actually sat.</p></article>
       </div>
     </section>
@@ -144,12 +144,12 @@
         <p class="eyebrow">02 — Elections</p>
         <h2>Does debate heat up as an election approaches?</h2>
         <p>For each chamber we line up all elections on the same clock (month 0 = election month) and look at how far
-          tone or intensity sits from its usual level, after removing the long-run trend and the usual month-of-year
+          valence or arousal sits from its usual level, after removing the long-run trend and the usual month-of-year
           pattern. To know whether a bump is real, we repeat the exercise 1,000 times with fake election dates.</p>
       </div>
 
       <div class="controls">
-        <label>Measure <select id="elec-target"><option value="V">Tone</option><option value="A">Intensity</option><option value="Vres">Tone (adjusted)</option><option value="Ares">Intensity (adjusted)</option></select></label>
+        <label>Measure <select id="elec-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (adjusted)</option><option value="Ares">Arousal (adjusted)</option></select></label>
         <label>Detailed panel <select id="elec-group">
           <option value="uk">House of Commons — general elections (8)</option>
           <option value="us_pres">Congress — presidential elections (8)</option>
@@ -212,7 +212,7 @@
           <option value="assemblee">National Assembly (FR)</option>
           <option value="senat">Senate (FR)</option>
         </select></label>
-        <label>Measure <select id="cal-target"><option value="V">Tone</option><option value="A">Intensity</option><option value="Vres">Tone (adjusted)</option><option value="Ares">Intensity (adjusted)</option></select></label>
+        <label>Measure <select id="cal-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (adjusted)</option><option value="Ares">Arousal (adjusted)</option></select></label>
         <label>Show <select id="cal-mode"><option value="stl">Every month</option><option value="anomalies">Unusual months only</option></select></label>
       </div>
 
@@ -244,15 +244,15 @@
         <button type="button" class="btn" data-case-filter="genre / procedure">Routine or procedure</button>
       </div>
       <div class="case-grid" id="case-grid">
-        <article class="case" data-support="text-supported"><span class="case-z up">US · intensity +9.1</span><h3>September 11, 2001</h3><p>Congress becomes sharply more intense and more negative. The month’s words are those of the attacks.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">US · tone −11.9</span><h3>Clinton impeachment, Dec 1998</h3><p>The lowest tone in the US series; a second dip accompanies Trump’s first impeachment in December 2019.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">UK · tone −16.0</span><h3>August 2011 riots</h3><p>The Commons was recalled from recess on 11 August: a small month with the most negative tone of the British series.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">FR Assembly · tone −10.5</span><h3>Anti-terrorism law, Sept 2017</h3><p>The law replacing the state of emergency produces the most negative month of the Assembly: terrorism, police, freedoms.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z up">FR Assembly · intensity +6.1</span><h3>Yellow vests, Dec 2018</h3><p>Emergency economic measures after the protests: the Assembly is both more intense and more negative (tone −5.1).</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z up">FR · intensity +4.9 / +5.6</span><h3>Pension reforms, 2010 and 2023</h3><p>Both reforms raising the retirement age make the Assembly and the Senate markedly more intense.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">FR Assembly · tone −5.2</span><h3>COVID-19, spring 2020</h3><p>Masks, lockdown and the health emergency pull the Assembly’s tone down in April and May 2020.</p></article>
-        <article class="case" data-support="genre / procedure"><span class="case-z up">US · intensity +7.1</span><h3>End-of-session farewells</h3><p>Many US peaks are thin months of tributes and departing members — routine, not collective excitement.</p></article>
-        <article class="case" data-support="genre / procedure"><span class="case-z down">FR Senate · intensity −4.4</span><h3>Budget line by line</h3><p>December budget debates, credit by credit, are among the calmest months of the Senate.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z up">US · arousal +9.1</span><h3>September 11, 2001</h3><p>Congress’s arousal jumps and its valence falls. The month’s words are those of the attacks.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down">US · valence −11.9</span><h3>Clinton impeachment, Dec 1998</h3><p>The lowest valence in the US series; a second dip accompanies Trump’s first impeachment in December 2019.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down">UK · valence −16.0</span><h3>August 2011 riots</h3><p>The Commons was recalled from recess on 11 August: a small month with the most negative valence of the British series.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down">FR Assembly · valence −10.5</span><h3>Anti-terrorism law, Sept 2017</h3><p>The law replacing the state of emergency produces the most negative month of the Assembly: terrorism, police, freedoms.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z up">FR Assembly · arousal +6.1</span><h3>Yellow vests, Dec 2018</h3><p>Emergency economic measures after the protests: the Assembly’s arousal rises and its valence falls (valence −5.1).</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z up">FR · arousal +4.9 / +5.6</span><h3>Pension reforms, 2010 and 2023</h3><p>Both reforms raising the retirement age make the Assembly and the Senate markedly higher in arousal.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down">FR Assembly · valence −5.2</span><h3>COVID-19, spring 2020</h3><p>Masks, lockdown and the health emergency pull the Assembly’s valence down in April and May 2020.</p></article>
+        <article class="case" data-support="genre / procedure"><span class="case-z up">US · arousal +7.1</span><h3>End-of-session farewells</h3><p>Many US peaks are thin months of tributes and departing members — routine, not collective excitement.</p></article>
+        <article class="case" data-support="genre / procedure"><span class="case-z down">FR Senate · arousal −4.4</span><h3>Budget line by line</h3><p>December budget debates, credit by credit, are among the calmest months of the Senate.</p></article>
       </div>
       <p class="caption" id="anomalies-summary"></p>
     </section>
@@ -272,7 +272,7 @@
           <option value="assemblee">National Assembly (FR)</option>
           <option value="senat">Senate (FR)</option>
         </select></label>
-        <label>Measure <select id="trend-target"><option value="V">Tone</option><option value="A">Intensity</option><option value="Vres">Tone (adjusted)</option><option value="Ares">Intensity (adjusted)</option></select></label>
+        <label>Measure <select id="trend-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (adjusted)</option><option value="Ares">Arousal (adjusted)</option></select></label>
         <label>Step <select id="trend-gran"><option value="semester">Semester</option><option value="month">Month</option></select></label>
       </div>
       <div id="trend-kpis" class="kpis"></div>
@@ -284,14 +284,14 @@
         </div>
         <div class="card note-card">
           <h3>What can be said</h3>
-          <p><strong>Westminster and Congress</strong> sound slightly more positive and more intense over three
-            decades; Congress rises about twice as fast in tone.</p>
-          <p><strong>The National Assembly goes the other way:</strong> its tone falls by about 9 thousandths per
-            decade between 2007 and 2024, and its intensity rises once exclamation marks and shorter speeches are
-            taken into account. The <strong>Senate</strong> barely moves, apart from a slight rise in adjusted intensity.</p>
+          <p><strong>Westminster and Congress</strong> become slightly higher in valence and arousal over three
+            decades; Congress rises about twice as fast in valence.</p>
+          <p><strong>The National Assembly goes the other way:</strong> its valence falls by about 9 thousandths per
+            decade between 2007 and 2024, and its arousal rises once exclamation marks and shorter speeches are
+            taken into account. The <strong>Senate</strong> barely moves, apart from a slight rise in adjusted arousal.</p>
           <p class="caption">These are small average shifts on a 0–1 scale — a few thousandths per decade, against
             differences of about 0.045 between two individual speeches. They are visible because each point
-            averages thousands of speeches. A drift may also reflect changing vocabulary rather than changing tone.</p>
+            averages thousands of speeches. A drift may also reflect changing vocabulary rather than changing valence.</p>
         </div>
       </div>
 
@@ -303,7 +303,7 @@
           <option value="assemblee">National Assembly (FR)</option>
           <option value="senat">Senate (FR)</option>
         </select></label>
-        <label>Measure <select id="seas-target"><option value="V">Tone</option><option value="A">Intensity</option><option value="Vres">Tone (adjusted)</option><option value="Ares">Intensity (adjusted)</option></select></label>
+        <label>Measure <select id="seas-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (adjusted)</option><option value="Ares">Arousal (adjusted)</option></select></label>
       </div>
       <div class="grid-2">
         <div><h4 class="sub-title">Usual gap by month of the year</h4><div id="chart-season" class="chart" role="img" aria-label="Average gap from trend by month"></div></div>
@@ -311,7 +311,7 @@
       </div>
       <p class="caption">Right: strength of a repeating cycle of 12, 24, 48 or 60 months, compared with shuffled
         versions of the same series; green when it is unlikely to be chance. Only the yearly cycle survives —
-        in Congress, the Commons and the Senate — and no electoral cycle does. In Congress, tone is lowest in July
+        in Congress, the Commons and the Senate — and no electoral cycle does. In Congress, valence is lowest in July
         (appropriations and amendments) and highest in November–December (tributes and farewells): the calendar of
         tasks, not a seasonal mood.</p>
     </section>
@@ -321,21 +321,21 @@
       <div class="section-head">
         <p class="eyebrow">05 — Why counting words is not enough</p>
         <h2>A word list cannot read a parliament</h2>
-        <p>The simplest way to score tone is a dictionary that gives each word a value (here the NRC lexicon, about
+        <p>The simplest way to score valence is a dictionary that gives each word a value (here the NRC lexicon, about
           55,000 English words). It ignores grammar, tense and context. Comparing it with our model on English
           speeches shows where it goes wrong.</p>
       </div>
       <div class="grid-2">
         <div><h3 class="sub-title">Agreement between word list and model, speech by speech</h3><div id="chart-nrc-bars" class="chart" role="img" aria-label="Agreement between the word list and the model"></div></div>
-        <div><h3 class="sub-title">Agreement semester by semester (tone)</h3><div id="chart-nrc-scatter" class="chart" role="img" aria-label="Semester averages of word list and model"></div></div>
+        <div><h3 class="sub-title">Agreement semester by semester (valence)</h3><div id="chart-nrc-scatter" class="chart" role="img" aria-label="Semester averages of word list and model"></div></div>
       </div>
       <div class="controls">
         <label>Words that weigh most <select id="nrc-source"><option value="nrc_contrib_uk">House of Commons (UK)</option><option value="nrc_contrib_us">Congress (US)</option><option value="nrc_contrib_uk_moins_us">Gap UK − US</option></select></label>
       </div>
-      <div id="chart-contrib" class="chart" role="img" aria-label="Words that contribute most to the word-list tone"></div>
+      <div id="chart-contrib" class="chart" role="img" aria-label="Words that contribute most to the word-list valence"></div>
       <div class="grid-2 method-notes">
-        <article class="card note-card"><h3>“will” read as a noun</h3><p>The word list scores <em>will</em> as positive, as if it meant “willpower”; it is the third biggest source of positive tone in the Commons. <em>will not</em> counts as strongly negative, so every polite refusal looks hostile. Grammar matters.</p></article>
-        <article class="card note-card"><h3>Courtesy formulas</h3><p>We expected “honourable friend” to inflate the Commons. The opposite holds: Congress gains more from “yield”, “gentleman”, “Speaker”. Removing such formulas closes two thirds of the UK–US gap in word-list tone. Agreement is good for tone (0.64–0.73) but weak for intensity (0.32–0.34).</p></article>
+        <article class="card note-card"><h3>“will” read as a noun</h3><p>The word list scores <em>will</em> as positive, as if it meant “willpower”; it is the third biggest source of positive valence in the Commons. <em>will not</em> counts as strongly negative, so every polite refusal looks hostile. Grammar matters.</p></article>
+        <article class="card note-card"><h3>Courtesy formulas</h3><p>We expected “honourable friend” to inflate the Commons. The opposite holds: Congress gains more from “yield”, “gentleman”, “Speaker”. Removing such formulas closes two thirds of the UK–US gap in word-list valence. Agreement is good for valence (0.64–0.73) but weak for arousal (0.32–0.34).</p></article>
       </div>
     </section>
 
@@ -344,13 +344,13 @@
       <div class="section-head">
         <p class="eyebrow">06 — Lessons</p>
         <h2>What does it teach us?</h2>
-        <p>The tone of a parliament mixes three things: a real reaction to events, the script of the institution, and
+        <p>The measured emotion of a parliament mixes three things: a real reaction to events, the script of the institution, and
           the way speeches are transcribed and measured. Our results, and two recent studies, point the same way.</p>
       </div>
       <div class="grid-3">
-        <article class="card takeaway"><span class="takeaway-n">1</span><h3>Institutions set the tone</h3><p>Dissolutions, recesses, budget sessions and farewell tributes shape the series more than campaigns do. Gennaro &amp; Ash reach a similar conclusion for 150 years of Congress: procedural debate is the least emotional, and the big rise in emotional language follows the arrival of television cameras (C-SPAN, 1979–1986), an institutional change.</p></article>
+        <article class="card takeaway"><span class="takeaway-n">1</span><h3>Institutions shape the emotion</h3><p>Dissolutions, recesses, budget sessions and farewell tributes shape the series more than campaigns do. Gennaro &amp; Ash reach a similar conclusion for 150 years of Congress: procedural debate is the least emotional, and the big rise in emotional language follows the arrival of television cameras (C-SPAN, 1979–1986), an institutional change.</p></article>
         <article class="card takeaway"><span class="takeaway-n">2</span><h3>Crises are legible — once you read the words</h3><p>Attacks, impeachments, riots, pension reforms and the pandemic leave clear marks in all four chambers. But a third of unusual months are routine. A spike only becomes evidence when the words of that month agree.</p></article>
-        <article class="card takeaway"><span class="takeaway-n">3</span><h3>The French Assembly is heating up</h3><p>Its tone falls and its adjusted intensity rises from 2007 to 2024. Algan, Renault &amp; Subtil find, on the same chamber and period, that emotional speeches rose from about 27% to about 40%, speeches got shorter and interruptions more frequent. Two independent methods, one diagnosis.</p></article>
+        <article class="card takeaway"><span class="takeaway-n">3</span><h3>The French Assembly is heating up</h3><p>Its valence falls and its adjusted arousal rises from 2007 to 2024. Algan, Renault &amp; Subtil find, on the same chamber and period, that emotional speeches rose from about 27% to about 40%, speeches got shorter and interruptions more frequent. Two independent methods, one diagnosis.</p></article>
       </div>
     </section>
 
@@ -364,10 +364,10 @@
       </div>
 
       <div class="pipeline" aria-label="Scoring pipeline">
-        <div class="step"><span class="step-n">1</span><h3>Learn from people</h3><p>EmoBank: 10,062 English sentences (news, blogs, letters, fiction) rated by people for tone and intensity.</p></div>
+        <div class="step"><span class="step-n">1</span><h3>Learn from people</h3><p>EmoBank: 10,062 English sentences (news, blogs, letters, fiction) rated by people for valence and arousal.</p></div>
         <div class="step"><span class="step-n">2</span><h3>Describe each text</h3><p>214 measurements supplied by the organisers: emotional word lists, word meanings, punctuation, length, pronouns…</p></div>
         <div class="step"><span class="step-n">3</span><h3>Add emotion detectors</h3><p>One score per emotion (28 emotions) and one review-style positivity score, from detectors we trained ourselves.</p></div>
-        <div class="step"><span class="step-n">4</span><h3>Combine</h3><p>A team of 15 neural networks turns these measurements into a tone score and an intensity score.</p></div>
+        <div class="step"><span class="step-n">4</span><h3>Combine</h3><p>A team of 15 neural networks turns these measurements into a valence score and an arousal score.</p></div>
         <div class="step"><span class="step-n">5</span><h3>Follow over time</h3><p>Speeches are averaged by month or semester, weighted by length, and compared with their usual level.</p></div>
       </div>
 
@@ -404,8 +404,8 @@
       <div class="grid-2 method-notes">
         <article class="card">
           <h3>Combining the measurements</h3>
-          <p><strong>Tone</strong> uses 243 measurements: the organisers’ 214, the 28 emotion scores and the review
-            score. <strong>Intensity</strong> uses 258: the organisers’ 214 and 44 emotion measurements (the 28
+          <p><strong>Valence</strong> uses 243 measurements: the organisers’ 214, the 28 emotion scores and the review
+            score. <strong>Arousal</strong> uses 258: the organisers’ 214 and 44 emotion measurements (the 28
             emotion scores plus summaries by sentence).</p>
           <p>Each score comes from 15 neural networks of the same kind (TabM, designed for tables of measurements),
             each trained on four fifths of EmoBank with a different random start; their answers are averaged. Sentences
@@ -427,10 +427,10 @@
 
       <div class="card">
         <h3>How good are the scores?</h3>
-        <p>In the Hi! PARIS challenge, our submissions reached an agreement (concordance) of about 0.60 for tone and
-          0.72 for intensity with the organisers’ hidden reference. On 1,251 House of Commons speeches whose stance was
-          labelled by people (HanDeSeT), our tone score separates positive from negative speeches better than chance
-          (0.62, where 0.5 is chance and 1 is perfect) — useful, but far from perfect. Intensity has no comparable
+        <p>In the Hi! PARIS challenge, our submissions reached an agreement (concordance) of about 0.60 for valence and
+          0.72 for arousal with the organisers’ hidden reference. On 1,251 House of Commons speeches whose stance was
+          labelled by people (HanDeSeT), our valence score separates positive from negative speeches better than chance
+          (0.62, where 0.5 is chance and 1 is perfect) — useful, but far from perfect. Arousal has no comparable
           check on parliamentary speech, and French has no check at all. This is why we rely on averages of thousands
           of speeches and on the words of each month, never on single speeches.</p>
       </div>
@@ -477,7 +477,7 @@
         </ul>
         <h3>Datasets</h3>
         <ul>
-          <li>Buechel, S. &amp; Hahn, U. (2017). EmoBank — sentences rated for tone and intensity.</li>
+          <li>Buechel, S. &amp; Hahn, U. (2017). EmoBank — sentences rated for valence and arousal.</li>
           <li>Demszky, D. et al. (2020). GoEmotions — 58,000 comments labelled with 27 emotions plus neutral.</li>
           <li>Yelp Open Dataset — reviews with star ratings.</li>
           <li>Koehn, P. (2005). Europarl — European Parliament proceedings in parallel languages.</li>
@@ -488,8 +488,7 @@
 
       <details id="dictionary" class="card dictionary">
         <summary>Data dictionary — the files behind every chart (click to open)</summary>
-        <p class="caption">Technical names used in the files: <code>V</code> = tone (valence), <code>A</code> =
-          intensity (arousal), <code>Vres</code> / <code>Ares</code> = adjusted for length and punctuation,
+        <p class="caption">Technical names used in the files: <code>V</code> = valence, <code>A</code> = arousal, <code>Vres</code> / <code>Ares</code> = adjusted for length and punctuation,
           <code>STL residual</code> = what remains after removing trend and month-of-year pattern.</p>
         <div class="dictionary-grid"></div>
         <p class="caption note-exclusions" id="exclusions"></p>
