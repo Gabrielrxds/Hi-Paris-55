@@ -29,6 +29,17 @@ Le rechargement reprend les modeles termines si les empreintes correspondent.
 Pour changer les parametres, utiliser un nouveau dossier de sortie.
 La reproductibilite numerique peut varier selon la machine ou les bibliotheques.
 
+Tendances parlementaires (TabM simple) :
+  .venv\Scripts\python parliamentary_trends.py
+
+Le script reutilise les checkpoints du TabM supervise et produit
+parliamentary_trends/predictions_by_row.csv (id, date, source, valence,
+arousal) et parliamentary_trends/monthly_trends.csv (moyennes, ecarts-types
+et nombre de discours par parlement et mois). Trois lignes avec une date
+invalide restent dans le fichier de predictions individuelles, mais ne sont
+pas incluses dans les agregats mensuels. Les scores sont des estimations
+transferees depuis EmoBank, pas des annotations verifiees sur les parlements.
+
 Predictions et fichier de soumission depuis un CSV de features :
   .venv\Scripts\python model.py predict --models models --input "CHEMIN/x_test_final.csv" --template "CHEMIN/y_test_zero.csv" --output predictions.csv
 
