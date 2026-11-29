@@ -9,3 +9,11 @@ Site: "The Emotional Pulse of Democracy" (docs/, GitHub Pages). Mode: Read. Buil
 - Sentence case everywhere; no all-caps labels, no eyebrow above headings, no decorative numbering.
 - Measure: lead 62ch, body 70ch, captions 80ch. Headings balanced, paragraphs `text-wrap: pretty`.
 - Figures and table numbers: lining, tabular numerals.
+
+## Layout
+- Spacing scale on a 4 px base (`--space-1` … `--space-24`); sections 96 px above, 64 px below; more space above a heading than below.
+- Prose in a 70ch reading column, left-aligned; charts, tables and the events panel use the full 1180 px wrap.
+- Boxes (1 px rule, 8 px radius, no shadow) only for interactive or tabular content: charts, tables, events panel, case studies, pipeline steps, data dictionary.
+- Text groups (definitions, findings, takeaways, method notes, use case) are unboxed, separated by a top hairline and spacing. No one-sided accent bars.
+- Key figures as a quiet row of serif numbers with captions, not stat cards.
+- Mobile: the navigation scrolls horizontally inside the header; controls and buttons have 44 px targets.
