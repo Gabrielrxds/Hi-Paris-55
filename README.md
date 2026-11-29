@@ -49,7 +49,9 @@ An Internet connection is needed only for the Plotly CDN; all data are local JSO
 ## Publish
 
 See [`docs/README.md`](docs/README.md). The workflow `.github/workflows/pages.yml` deploys `docs/`
-on every push to `main` once GitHub Pages is set to *GitHub Actions*.
+on every push to `jeanmarin` (the default branch) or `main`, once the repository is public and
+GitHub Pages is set to *GitHub Actions*. The site is then available at
+`https://gabrielrxds.github.io/Hi-Paris-55/`.
 
 > **Warning.** Valence and arousal are predictions (TabM / EmoBank; leaderboard 0.60 / 0.72),
 > not human labels. French predictions are not validated. Speech excerpts, repeated formulas and

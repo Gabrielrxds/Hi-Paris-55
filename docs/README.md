@@ -42,12 +42,15 @@ network calls are made.
 
 ## Publish
 
-After pushing the repository to GitHub, either:
+The site is deployed by `.github/workflows/pages.yml`:
 
-1. **Repository settings**: *Settings → Pages → Build and deployment → Source: Deploy from a branch
-   → Branch `main`, folder `/docs`*; or
-2. **GitHub Actions** (configured in `.github/workflows/pages.yml`): *Settings → Pages → Source:
-   GitHub Actions*. The workflow triggers on every change under `docs/`.
+1. Make the repository public (GitHub Pages is not available for private repositories on a free account).
+2. In *Settings → Pages → Build and deployment*, set **Source: GitHub Actions**.
+3. Push to `jeanmarin` (the current default branch) or `main`, or run the workflow manually.
+
+The workflow uploads the whole `docs/` directory on every push. The resulting URL is
+`https://gabrielrxds.github.io/Hi-Paris-55/`. A branch-based deployment (*Deploy from a branch →
+`jeanmarin`, folder `/docs`*) would also work, but is not needed with the workflow in place.
 
 ## Editorial note
 
