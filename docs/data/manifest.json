@@ -1,0 +1,152 @@
+[
+  {
+    "sheet": "LISEZ_MOI",
+    "file": "lisez_moi.json",
+    "rows": 32,
+    "description": ""
+  },
+  {
+    "sheet": "series_mois",
+    "file": "series_mois.json",
+    "rows": 692,
+    "description": "Step 1. Monthly series by English parliament (without duplicates). t = decimal year. *_w = word-weighted mean, *_u = unweighted, *_se = bootstrap standard error. V/A = raw, Vres/Ares = composition residual. *_withdups = with duplicates. (692 rows)"
+  },
+  {
+    "sheet": "series_semestre",
+    "file": "series_semestre.json",
+    "rows": 125,
+    "description": "Step 1. Same by semester (the granularity used for trends). (125 rows)"
+  },
+  {
+    "sheet": "series_choix_granularite",
+    "file": "series_choix_granularite.json",
+    "rows": 8,
+    "description": "Step 1. Signal-to-noise ratio (between-period variance / mean of SE²) by granularity. (8 rows)"
+  },
+  {
+    "sheet": "tendances",
+    "file": "tendances.json",
+    "rows": 16,
+    "description": "Step 1. OLS slope per decade (Newey–West HAC SE), means of the first/last five years, and a check including duplicates. (16 rows)"
+  },
+  {
+    "sheet": "stl_mensuel",
+    "file": "stl_mensuel.json",
+    "rows": 2984,
+    "description": "Steps 2–4. Robust STL decomposition (period 12) of the monthly series: obs, trend, season, residual, robust z (MAD), valid = month with at least 100 speeches. (2984 rows)"
+  },
+  {
+    "sheet": "elections_fenetre",
+    "file": "elections_fenetre.json",
+    "rows": 304,
+    "description": "Step 2. Mean STL residual by month relative to the election (k = −12 to +6), 95% bootstrap confidence interval over elections. Groups: uk, us_pres, us_mid, us_all. (304 rows)"
+  },
+  {
+    "sheet": "elections_placebo",
+    "file": "elections_placebo.json",
+    "rows": 32,
+    "description": "Step 2. Effect on the [−3, −1] and [0, +2] windows, placebo p-value (1,000 date sets in the same calendar month). (32 rows)"
+  },
+  {
+    "sheet": "elections_trous",
+    "file": "elections_trous.json",
+    "rows": 24,
+    "description": "Step 2. Last / first speech around the vote, days without speeches, speeches in months −2 to +2 (UK dissolution). (24 rows)"
+  },
+  {
+    "sheet": "elections_texte_uk",
+    "file": "elections_texte_uk.json",
+    "rows": 2,
+    "description": "Step 2. Commons: months 0 to +2 versus −12 to −4, with and without maiden speeches / congratulations. (2 rows)"
+  },
+  {
+    "sheet": "anomalies",
+    "file": "anomalies.json",
+    "rows": 138,
+    "description": "Step 3. Anomalous months (|z| > 3 on the STL residual, at least 100 speeches), composition-residual z, month composition, proposed historical event and level of support. Distinctive words are not published. (138 rows)"
+  },
+  {
+    "sheet": "periodicite",
+    "file": "periodicite.json",
+    "rows": 32,
+    "description": "Step 4. Lomb–Scargle power at expected periods, permutation p-values (years permuted; months permuted within the year); adapted-null p-value. (32 rows)"
+  },
+  {
+    "sheet": "autocorrelation",
+    "file": "autocorrelation.json",
+    "rows": 576,
+    "description": "Step 4. Autocorrelation of the detrended monthly series, lags 1 to 72 months. (576 rows)"
+  },
+  {
+    "sheet": "profil_saisonnier",
+    "file": "profil_saisonnier.json",
+    "rows": 120,
+    "description": "Step 4. Mean deviation from trend by calendar month (95% bootstrap CI over years); target n_discours = speeches per month (mean; the hi column is the total). (120 rows)"
+  },
+  {
+    "sheet": "nrc_ecart",
+    "file": "nrc_ecart.json",
+    "rows": 4,
+    "description": "Step 5. NRC / model centred-standardised means by parliament and Spearman NRC / model correlation. (4 rows)"
+  },
+  {
+    "sheet": "nrc_ecart_semestre",
+    "file": "nrc_ecart_semestre.json",
+    "rows": 125,
+    "description": "Step 5. Spearman NRC / model correlation and mean z-scores by semester. (125 rows)"
+  },
+  {
+    "sheet": "nrc_formules",
+    "file": "nrc_formules.json",
+    "rows": 10,
+    "description": "Step 5. Lexical valence with / without procedural formulas (50,000 speeches per parliament) and a summary of the UK − US gap. (10 rows)"
+  },
+  {
+    "sheet": "nrc_contrib_uk",
+    "file": "nrc_contrib_uk.json",
+    "rows": 30,
+    "description": "Step 5. Top 30 contributors to lexical valence, House of Commons (contribution = frequency × (valence − 0.5)). (30 rows)"
+  },
+  {
+    "sheet": "nrc_contrib_us",
+    "file": "nrc_contrib_us.json",
+    "rows": 30,
+    "description": "Step 5. Top 30 contributors, Congress. (30 rows)"
+  },
+  {
+    "sheet": "nrc_contrib_uk_moins_us",
+    "file": "nrc_contrib_uk_moins_us.json",
+    "rows": 30,
+    "description": "Step 5. Top 30 terms explaining the UK − US lexical valence gap. (30 rows)"
+  },
+  {
+    "sheet": "eda",
+    "file": "eda.json",
+    "rows": 4,
+    "description": "Step 6. Per parliament (4): volumes, length, duplicates, punctuation, interruptions and V/A distributions (weighted or not, raw / residual). (4 rows)"
+  },
+  {
+    "sheet": "eda_par_an",
+    "file": "eda_par_an.json",
+    "rows": 39,
+    "description": "Step 6. Speeches per year and parliament (x_train + x_test, with duplicates). (39 rows)"
+  },
+  {
+    "sheet": "eda_mots_distinctifs",
+    "file": "eda_mots_distinctifs.json",
+    "rows": 80,
+    "description": "Step 6. Top 20 distinctive words (Monroe log-odds, z) against the other parliament of the same language and against the three others. (80 rows)"
+  },
+  {
+    "sheet": "doublons",
+    "file": "doublons.json",
+    "rows": 4,
+    "description": "Step 0. Share of duplicates by parliament. (4 rows)"
+  },
+  {
+    "sheet": "__exclus__",
+    "file": null,
+    "rows": 0,
+    "description": "nrc_exemples (speech excerpts); doublons_top20 (repeated formulas extracted from speeches)"
+  }
+]

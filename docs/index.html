@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public explorer of model-predicted valence and arousal in parliamentary debate: elections, major events, and what the patterns really tell us.">
+  <title>Parliaments in Perspective — valence, arousal, elections and shocks</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenu">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#accueil" aria-label="Back to the research question">
+        <span class="brand-mark" aria-hidden="true">V/A</span>
+        <span>Parliaments <em>in perspective</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#accueil">Question</a>
+        <a href="#answer">Answer</a>
+        <a href="#donnees">Data</a>
+        <a href="#methode">Method</a>
+        <a href="#elections">Elections</a>
+        <a href="#chocs">Events</a>
+        <a href="#contexte">Context</a>
+        <a href="#lecons">Takeaways</a>
+        <a href="#limites">Limits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section id="accueil" class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Research question · public data explorer</p>
+        <h1>When elections approach — or a major event interrupts debate — <span>does parliamentary tone actually move?</span></h1>
+        <p class="question-lead">
+          More precisely: <strong>do predicted valence and arousal shift in a way that reflects the
+          chamber's collective tone, or do they mainly reveal changes in routine, speech genre and
+          transcription conventions?</strong>
+        </p>
+        <ol class="subquestions">
+          <li>Do V/A move <em>before</em> elections, or only <em>after</em> them — and does Westminster behave like Congress?</li>
+          <li>Do shocks (9/11, shutdowns, impeachment, riots) leave a trace that survives composition controls and placebo tests?</li>
+          <li>What do these patterns teach us about “emotion” in institutions, and about measuring it from text?</li>
+        </ol>
+        <div class="alert" role="note">
+          <strong>Essential caveat.</strong> Valence (V) and arousal (A) are <strong>model predictions</strong>
+          (TabM trained on EmoBank; leaderboard 0.60 valence / 0.72 arousal),
+          <strong>not human labels</strong>. Scale 0–1. French predictions are not validated.
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#elections">See the election comparison</a>
+          <a class="btn" href="#chocs">Open the event calendar</a>
+        </div>
+      </div>
+      <div class="stats" aria-label="Key figures">
+        <div class="stat"><span class="stat-value">1,242,708</span><span>speeches (x_train + x_test)</span></div>
+        <div class="stat"><span class="stat-value">4</span><span>parliaments (UK, US, FR, Senate)</span></div>
+        <div class="stat"><span class="stat-value">138</span><span>anomalous months detected</span></div>
+        <div class="stat"><span class="stat-value">12 mo</span><span>the only confirmed cycle</span></div>
+      </div>
+    </section>
+
+    <section id="answer" class="answer-strip wrap" aria-labelledby="answer-title">
+      <div class="answer-head">
+        <p class="eyebrow">The short answer</p>
+        <h2 id="answer-title">Most of what looks like “mood” is institutional choreography.</h2>
+      </div>
+      <div class="answer-grid">
+        <article><span class="answer-n">01</span><h3>No pre-election surge</h3><p>In Westminster the pre-election window is flat (V −0.0003, p = 0.60). The rise appears <em>after</em> the vote: V +0.0027 in months 0 to +2 (p &lt; 0.001).</p></article>
+        <article><span class="answer-n">02</span><h3>Westminster ≠ Congress</h3><p>US presidential and midterm elections show no significant V/A effect (best p = 0.057). The British bump is the <em>return of a new Parliament</em>, not the campaign.</p></article>
+        <article><span class="answer-n">03</span><h3>Shocks are visible — and noisy</h3><p>138 months exceed |z| &gt; 3; 73 are text-supported, but 44 are genre or procedure (tributes, amendments). A spike is not automatically a change of feeling.</p></article>
+        <article><span class="answer-n">04</span><h3>The rhythm is the calendar</h3><p>A 12-month cycle is confirmed in both chambers; 24-, 48- and 60-month cycles are not. The seasonal profile follows the legislative agenda, not collective emotion.</p></article>
+      </div>
+    </section>
+
+    <section id="question" class="section wrap question-section">
+      <div class="section-head">
+        <p class="eyebrow">01 — Framing</p>
+        <h2>How to read the question</h2>
+        <p>We treat each speech as an observation, aggregate it by month or semester, and ask whether
+          the resulting series moves around elections and shocks. Then we try to break our own result:
+          remove composition effects, run placebo dates, and read the text behind the spikes.</p>
+      </div>
+      <div class="grid-3">
+        <article class="mini"><h3>Election hypothesis</h3><p>If elections change the tone, V/A should move in <code>[−3, −1]</code> (campaign) and persist into <code>[0, +2]</code>. The placebo test asks whether the same window is unusual among 1,000 random date sets in the same calendar month.</p></article>
+        <article class="mini"><h3>Event hypothesis</h3><p>If a shock changes the tone, the monthly STL residual should exceed |z| &gt; 3 and distinctive words should confirm the event. If words point to honours or procedure, the spike is reclassified as genre.</p></article>
+        <article class="mini"><h3>Measurement hypothesis</h3><p>A “tone” result is only interesting if it is not an artefact of speech length, exclamation marks, duplicated formulas, or a lexicon that reads <em>will</em> as the noun “volition”.</p></article>
+      </div>
+    </section>
+
+    <section id="donnees" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">02 — The material</p>
+        <h2>Data &amp; parliaments</h2>
+        <p>Four chambers, very different transcription conventions, and a results workbook organised
+          into 26 sheets. Time-series analysis uses English speeches, without duplicates.</p>
+      </div>
+
+      <div class="card">
+        <h3>One chamber at a glance</h3>
+        <div class="table-scroll">
+          <table id="eda-table">
+            <caption class="visually-hidden">Volume, length, punctuation and mean V/A by parliament</caption>
+            <thead><tr>
+              <th scope="col">Parliament</th><th scope="col">Years</th><th scope="col">Speeches</th>
+              <th scope="col">Duplicates</th><th scope="col">Median words</th><th scope="col">“!”</th>
+              <th scope="col">Mean V</th><th scope="col">Mean A</th><th scope="col">Resid. V</th><th scope="col">Resid. A</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="caption">Means computed without duplicates. “Residual” is the prediction after removing
+          length and the share of sentences with “!” / “?”. French levels are not directly comparable:
+          those predictions pass through an English translation that was not provided.</p>
+      </div>
+
+      <div class="card">
+        <h3>Dictionary of the exported data</h3>
+        <p class="caption">The workbook sheets made available to this site, with their original descriptions translated into English.</p>
+        <details id="dictionary" open>
+          <summary>Show / hide the data dictionary</summary>
+          <div class="dictionary-grid"></div>
+        </details>
+        <p class="caption note-exclusions" id="exclusions"></p>
+      </div>
+
+      <div class="grid-3">
+        <article class="mini"><h3>Two transcription styles</h3><p>Median length is 69 words in the Commons, 37 in Congress, 12–16 in French. A quarter of French speeches contain “!”, versus 0.2–0.3% in English.</p></article>
+        <article class="mini"><h3>Unequal duplication</h3><p>5% of Commons speeches, 14.5% in Congress, 26.7% in the National Assembly and 37.5% in the Senate. Repeated formulas are excluded from time-series analysis.</p></article>
+        <article class="mini"><h3>A sample, not a volume</h3><p>310,677 speeches per chamber, drawn by an unknown rule. Monthly speech counts do not reflect real parliamentary activity.</p></article>
+      </div>
+    </section>
+
+    <section id="methode" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">03 — Methodology</p>
+        <h2>How V and A are actually produced</h2>
+        <p>No LLM, no pretrained sentiment model and no scraping. A tabular pipeline learns emotion
+          features from labelled public datasets, then a TabM ensemble predicts the two dimensions.</p>
+      </div>
+
+      <div class="pipeline" aria-label="Prediction pipeline">
+        <div class="step"><span class="step-n">1</span><h3>214 input variables</h3><p>Text-derived features: NRC VAD, GloVe, context and surface markers, extracted by <code>features_minimal</code>.</p></div>
+        <div class="step"><span class="step-n">2</span><h3>+ 44 emotion features</h3><p>28 GoEmotions probabilities plus 16 group summaries. English annotator; French estimated in two routes.</p></div>
+        <div class="step"><span class="step-n">3</span><h3>+ 9 negation features</h3><p>Native FR/EN scope handling for “not”, “ne… pas”, “but” — valence only.</p></div>
+        <div class="step"><span class="step-n">4</span><h3>15 TabM models</h3><p>5 folds × 3 seeds. Valence: 267 variables; arousal: 258. Eight heads per model, averaged.</p></div>
+        <div class="step"><span class="step-n">5</span><h3>0–1 prediction</h3><p>Chunk-weighted mean per speech, then word-weighted aggregation by month or semester.</p></div>
+      </div>
+
+      <div class="grid-2 method-notes">
+        <article class="card">
+          <h3>28 GoEmotions labels → 44 features</h3>
+          <p>The annotator outputs one probability per GoEmotions label. Labels are then grouped with the
+            official sentiment mapping (Demszky et al., 2020), and each group contributes four summaries:
+            the sum over the whole speech plus the mean, minimum and maximum over sentences.</p>
+          <div class="formula"><b>28</b> label probabilities <span>+</span> <b>4</b> groups × <b>4</b> summaries <span>=</span> <b>44</b> EMO variables</div>
+          <div class="emotion-groups">
+            <div><h4>Positive · 12</h4><p>admiration · amusement · approval · caring · desire · excitement · gratitude · joy · love · optimism · pride · relief</p></div>
+            <div><h4>Negative · 11</h4><p>anger · annoyance · disapproval · disgust · embarrassment · fear · grief · nervousness · remorse · sadness · disappointment</p></div>
+            <div><h4>Ambiguous · 4</h4><p>confusion · curiosity · realization · surprise</p></div>
+            <div><h4>Neutral · 1</h4><p>neutral</p></div>
+          </div>
+          <p class="caption">Sentences are split with a regex that re-attaches abbreviations such as
+            <em>Mr.</em> and <em>hon.</em>. Other candidate feature blocks (review sentiment, votes,
+            sarcasm, concreteness) were computed but dropped by a pre-declared transfer filter:
+            Kolmogorov–Smirnov distance &gt; 0.5 between EmoBank and parliamentary English.</p>
+        </article>
+        <article class="card">
+          <h3>The annotators, from scratch</h3>
+          <p><strong>English.</strong> Word + character TF-IDF and 28 one-vs-rest logistic regressions
+            trained on GoEmotions. The model is learned here, not downloaded.</p>
+          <p><strong>French, route A.</strong> 148 organiser variables computed on the English
+            translation feed a CatBoost student trained to reproduce the 44 English EMO features.</p>
+          <p><strong>French, route B.</strong> A French TF-IDF + multi-output Ridge student is trained on
+            Europarl EN–FR pairs: the English annotator labels the English side, the student learns the
+            French side, then quantile recalibration aligns the outputs.</p>
+          <p><strong>Final French features</strong> are the average of routes A and B. Route A has a median
+            R² of 0.67; the two routes correlate at 0.79. There are no French human labels.</p>
+        </article>
+      </div>
+
+      <div class="grid-2 method-notes">
+        <article class="card">
+          <h3>Negation and contrast — valence only</h3>
+          <p>Nine <code>neg2_delta</code> features measure negation scope (up to six words), polarity mass
+            negated, and the shift after the last contrast word (“but”, “mais”). They fix a known gap:
+            the supplied variables miss contracted English forms such as <em>n't</em> and <em>cannot</em>.</p>
+          <p class="formula">Valence <b>267</b> = 214 + 44 + 9 <span>·</span> Arousal <b>258</b> = 214 + 44</p>
+        </article>
+        <article class="card">
+          <h3>TabM ensemble and optimisation</h3>
+          <p>TabM is a tabular neural network with <strong>eight heads</strong> per row; predictions are
+            averaged over heads. Each target uses <strong>5 GroupKFold splits</strong> (grouped by
+            <code>leakage_group</code>) × <strong>3 seeds</strong> (42, 17, 73), i.e. 15 models whose
+            predictions are averaged again. Hyperparameters come from Optuna (trial011 for valence,
+            a dedicated arousal configuration).</p>
+          <p>Within each fold, early stopping uses an inner GroupShuffleSplit, then the model is retrained
+            on the whole fold for the median number of epochs. Scaling is fitted inside the training data.</p>
+        </article>
+      </div>
+
+      <div class="grid-2 method-notes">
+        <article class="card">
+          <h3>From predictions to evidence</h3>
+          <p>Speeches are deduplicated. Monthly means are weighted by word count (a proxy for speaking
+            time); months with fewer than 100 speeches are excluded from event studies. A robust STL
+            decomposition (period 12) removes trend and season, leaving a residual.</p>
+          <p><strong>Composition residual.</strong> Regress out log words, its square, and the share of
+            “!” / “?” sentences. If a result survives, it is not explained by length or punctuation alone —
+            but still not by genre.</p>
+          <p><strong>Tests.</strong> HAC (Newey–West) standard errors for trends; bootstrap intervals for
+            series; 1,000 random-date placebos for elections; Lomb–Scargle periodograms with permutations
+            for cycles.</p>
+        </article>
+        <article class="card">
+          <h3>Validation and reservations</h3>
+          <p>Leaderboard: 0.60 valence, 0.72 arousal. On HanDeSeT (1,251 Commons speeches with human
+            tone labels) the valence chain reaches AUC <strong>0.618</strong> — above chance, but weak.
+            On EmoBank reweighted to look like English speeches, arousal CCC is only <strong>0.28</strong>.</p>
+          <p>French has no external validation, and 148 of 214 variables come from an unavailable
+            translation. Arousal in French is mostly the “!” of the transcription: composition explains
+            86–88% of its variance, versus 21–29% in English.</p>
+          <p class="caption">So the site reports associations with predictions, not measured emotions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="elections" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 — Elections</p>
+        <h2>Do V/A move as an election approaches?</h2>
+        <p>Event study on the deseasonalised monthly series: mean STL residual by month relative to the
+          election (month 0 = election month), with bootstrap confidence intervals. The two chambers are
+          shown on the <strong>same vertical scale</strong> so their amplitudes can be compared directly.</p>
+      </div>
+
+      <div class="controls">
+        <label>Target <select id="elec-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (residual)</option><option value="Ares">Arousal (residual)</option></select></label>
+        <label>Detailed panel <select id="elec-group">
+          <option value="uk">United Kingdom (8 elections)</option>
+          <option value="us_pres">US — presidential</option>
+          <option value="us_mid">US — midterms</option>
+          <option value="us_all">US — all elections</option>
+        </select></label>
+      </div>
+
+      <h3 class="sub-title">Westminster vs Congress — identical scale</h3>
+      <div id="chart-elections-compare" class="chart chart-lg" role="img" aria-label="Event study comparing the UK and the United States on the same scale"></div>
+      <p class="caption">Shaded band = pre-election campaign window. The UK curve rises only after the vote;
+        the US curve stays around zero.</p>
+
+      <h3 class="sub-title">Detail with confidence intervals</h3>
+      <div id="chart-elections" class="chart chart-lg" role="img" aria-label="Detailed election event study"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Placebo tests</h3>
+          <div class="table-scroll"><table id="placebo-table">
+            <thead><tr><th>Target</th><th>Window</th><th>Effect</th><th>p-value</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <p class="caption">p = share of 1,000 random date sets (same calendar month) producing an effect
+            at least as large. Only the UK post-election window passes.</p>
+        </div>
+        <div class="card">
+          <h3>The dissolution trap</h3>
+          <p>In the UK the Chamber is dissolved 3–6 weeks before the vote: <strong>month 0 contains only
+            post-election speeches</strong> (oath, Speaker election, Queen's Speech). Reading the peak as a
+            campaign effect is wrong.</p>
+          <p>The text confirms it: distinctive words in months 0 to +2 are <em>budget</em>,
+            <em>the previous government</em>, <em>election</em>. Even outside maiden speeches and
+            congratulations the effect persists, but it describes the opening of a new legislature.</p>
+          <div id="chart-trous" class="chart chart-sm" role="img" aria-label="Speech counts around election months"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chocs" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">05 — Major events</p>
+        <h2>What happens when a shock hits?</h2>
+        <p>This is a <strong>calendar</strong>: one row per year, one column per month, coloured by the
+          robust z-score of the STL residual. Click a cell for its value, composition check and the
+          historical event proposed by the team.</p>
+      </div>
+      <div class="controls">
+        <label>Parliament <select id="cal-source"><option value="uk_commons">House of Commons (UK)</option><option value="us_congress">Congress (US)</option></select></label>
+        <label>Target <select id="cal-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (residual)</option><option value="Ares">Arousal (residual)</option></select></label>
+        <label>Series <select id="cal-mode"><option value="stl">All months (STL z)</option><option value="anomalies">Anomalies only (|z| &gt; 3)</option></select></label>
+      </div>
+
+      <div class="calendar-card card">
+        <div class="calendar-top">
+          <div>
+            <h3 id="cal-title">Calendar of robust z-scores</h3>
+            <p class="caption" id="cal-subtitle">Click a cell: details appear on the right.</p>
+          </div>
+          <div class="legend" aria-label="Colour legend">
+            <span>−6</span><i class="swatch s-neg3"></i><i class="swatch s-neg1"></i><i class="swatch s-zero"></i><i class="swatch s-pos1"></i><i class="swatch s-pos3"></i><span>+6</span>
+            <span class="legend-missing"><i class="swatch s-missing"></i> fewer than 100 speeches</span>
+          </div>
+        </div>
+        <div class="calendar-layout">
+          <div class="calendar-scroll"><div id="calendar" class="calendar" role="grid" aria-label="Interactive month calendar"></div></div>
+          <aside id="cal-detail" class="cal-detail" aria-live="polite">
+            <div class="cal-placeholder"><span aria-hidden="true">↖</span><p>Select a month on the map to see its score, composition check and proposed event.</p></div>
+          </aside>
+        </div>
+      </div>
+
+      <h3 class="sub-title">All 138 anomalous months, projected in time</h3>
+      <div id="chart-anomalies" class="chart chart-lg" role="img" aria-label="Scatter plot of anomalous months by support type"></div>
+
+      <div class="case-controls" role="group" aria-label="Filter case studies">
+        <button type="button" class="btn active" data-case-filter="all">All cases</button>
+        <button type="button" class="btn" data-case-filter="text-supported">Text-supported</button>
+        <button type="button" class="btn" data-case-filter="genre / procedure">Genre / procedure</button>
+        <button type="button" class="btn" data-case-filter="presumed">Presumed</button>
+      </div>
+      <div class="case-grid" id="case-grid">
+        <article class="case" data-support="text-supported"><span class="case-z negative">US A z = +9.1</span><h3>September 11, 2001</h3><p>Congress arousal spikes sharply; valence drops (V z = −3.2). The words confirm the attacks. A rare case where the model and the historical record agree.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z negative">US V z = −10.9</span><h3>Government shutdown, Nov 1995</h3><p>The deepest valence trough in the US series. Budget brinkmanship is legible in the text, not just in the score.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z negative">US V z = −11.9</span><h3>Clinton impeachment, Dec 1998</h3><p>Both dimensions move; the month is text-supported. A second US peak in December 2019 accompanies Trump's first impeachment.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z negative">UK V z = −16.0</span><h3>August 2011 riots</h3><p>The strongest British negative anomaly. The Commons was recalled on 11 August — a small month (102 speeches) with an outsized score.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z positive">UK V z = +4.6</span><h3>Mandela released, Feb 1990</h3><p>A positive anomaly supported by the words. By contrast, COVID (spring 2020) and the Brexit referendum month do <em>not</em> stand out.</p></article>
+        <article class="case" data-support="genre / procedure"><span class="case-z positive">US A z = +7.1</span><h3>Lame-duck farewells</h3><p>Many US arousal peaks are thin months of tributes, departing members or Eagle Scout honours — procedure, not collective excitement.</p></article>
+        <article class="case" data-support="genre / procedure"><span class="case-z negative">US V z = −6.0</span><h3>Appropriations amendments</h3><p>Long months of “Mr. Chairman” and amendments push valence down. The composition correction does not remove genre.</p></article>
+        <article class="case" data-support="presumed"><span class="case-z positive">UK V z = +5.4</span><h3>2008 bank rescue</h3><p>Valence rises during the crisis, with rescue language and a cabinet reshuffle. A reminder that positive scores do not mean “good news”.</p></article>
+      </div>
+      <p class="caption">73 of 138 months are text-supported; 44 are genre / procedure; the rest are presumed or unidentified.
+        Case-study notes are translated analytical annotations, not speech excerpts.</p>
+    </section>
+
+    <section id="contexte" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">06 — Context</p>
+        <h2>Long-run trends and seasonal rhythm</h2>
+        <p>Elections and shocks sit on top of slower movements. Both chambers become slightly more
+          “positive” and more “activated” over three decades, and both have a 12-month rhythm.</p>
+      </div>
+      <div class="controls">
+        <label>Parliament <select id="trend-source"><option value="uk_commons">House of Commons (UK)</option><option value="us_congress">Congress (US)</option></select></label>
+        <label>Target <select id="trend-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (residual)</option><option value="Ares">Arousal (residual)</option></select></label>
+        <label>Granularity <select id="trend-gran"><option value="semester">Semester</option><option value="month">Month</option></select></label>
+      </div>
+      <div id="trend-kpis" class="kpis"></div>
+      <div id="chart-trend" class="chart chart-lg" role="img" aria-label="Long-run series of the selected target"></div>
+      <div class="grid-2">
+        <div>
+          <h3 class="sub-title">Slopes per decade, all targets</h3>
+          <div id="chart-slopes" class="chart" role="img" aria-label="Comparison of slopes per decade"></div>
+        </div>
+        <div class="card note-card">
+          <h3>What can be said</h3>
+          <p>Both chambers become more positive and more activated according to the model, and the trend
+            survives the composition residual (p &lt; 0.001). Congress rises about twice as fast in valence.</p>
+          <p>These are <strong>small average effects</strong>: 0.003–0.007 per decade on a 0–1 scale,
+            against an individual standard deviation of about 0.045 in valence. Significance comes from
+            the number of speeches, not from a large shift.</p>
+          <p class="caption">A trend may also reflect vocabulary drift to which the model reacts, without any real change of tone.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">Seasonal profile and periodicity</h3>
+      <div class="controls">
+        <label>Parliament <select id="seas-source"><option value="uk_commons">House of Commons (UK)</option><option value="us_congress">Congress (US)</option></select></label>
+        <label>Target <select id="seas-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (residual)</option><option value="Ares">Arousal (residual)</option></select></label>
+      </div>
+      <div class="grid-2">
+        <div><h4 class="sub-title">Deviation by calendar month</h4><div id="chart-season" class="chart" role="img" aria-label="Mean deviation from trend by month"></div></div>
+        <div><h4 class="sub-title">Lomb–Scargle periodogram</h4><div id="chart-periodo" class="chart" role="img" aria-label="Power at expected periods"></div></div>
+      </div>
+      <h4 class="sub-title">Autocorrelation of the detrended monthly series</h4>
+      <div id="chart-acf" class="chart" role="img" aria-label="Autocorrelation from 1 to 72 months"></div>
+      <p class="caption">In Congress, valence is lowest in July (appropriations, amendments) and highest in
+        November–December (tributes, farewells). The profile follows the legislative calendar, not a seasonal mood.</p>
+    </section>
+
+    <section id="lecons" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">07 — Takeaways</p>
+        <h2>What does it teach us?</h2>
+        <p>Returning to the research question: the measured “tone” of a parliament is a mixture of a real
+          signal, an institutional script and a measurement artefact. The three have to be separated.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card takeaway"><span class="takeaway-n">1</span><h3>Elections change the agenda, not the campaign tone</h3><p>The UK effect is a <em>return effect</em>: a new Parliament opens with speeches of congratulation and a budget. Congress shows no comparable effect. The honest answer to “does tone change before elections?” is: not measurably here.</p></article>
+        <article class="card takeaway"><span class="takeaway-n">2</span><h3>Shocks are legible, but genre mimics emotion</h3><p>9/11, shutdowns and riots leave strong marks that the text confirms. Yet a third of anomalies are tributes, farewells or amendments. Without reading the words, a spike is ambiguous.</p></article>
+        <article class="card takeaway"><span class="takeaway-n">3</span><h3>A model score is not a feeling</h3><p>Valence agrees reasonably with NRC (ρ 0.64–0.73); arousal barely does (ρ 0.32–0.34). The model uses NRC among its inputs, so part of the agreement is mechanical. Low absolute effects and weak external validation require restraint.</p></article>
+      </div>
+    </section>
+
+    <section id="nrc" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">08 — Measurement check</p>
+        <h2>Does NRC measure the same thing?</h2>
+        <p>The NRC VAD lexicon and the model agree fairly well on valence, much less on arousal. The model
+          itself uses NRC features, so the agreement is partly mechanical; the disagreement is informative.</p>
+      </div>
+      <div class="grid-2">
+        <div><h3 class="sub-title">Spearman correlation, speech by speech</h3><div id="chart-nrc-bars" class="chart" role="img" aria-label="NRC versus model correlations"></div></div>
+        <div><h3 class="sub-title">Semester-level agreement</h3><div id="chart-nrc-scatter" class="chart" role="img" aria-label="Scatter of NRC and model z-scores"></div></div>
+      </div>
+      <div class="controls">
+        <label>Lexical contributors <select id="nrc-source"><option value="nrc_contrib_uk">House of Commons (UK)</option><option value="nrc_contrib_us">Congress (US)</option><option value="nrc_contrib_uk_moins_us">UK − US difference</option></select></label>
+      </div>
+      <div id="chart-contrib" class="chart" role="img" aria-label="Top lexical contributors to valence"></div>
+      <div class="grid-2 method-notes">
+        <article class="card note-card"><h3>An auxiliary read as a noun</h3><p>NRC scores <em>will</em> at +0.40 (the noun “volition”): it is the third-largest positive contributor in the Commons. <em>will not</em> is −0.65, turning polite refusals into strongly negative speeches. Procedural formulas explain 66% of the UK–US lexical gap — in the opposite direction to the initial hypothesis.</p></article>
+        <article class="card note-card"><h3>French: maximum caution</h3><p>On HanDeSeT the chain reaches AUC 0.618. No French human labels exist; 148 of 214 variables rely on a translation that was not supplied. English arousal itself is not externally validated on speeches (CCC 0.28 on reweighted EmoBank).</p></article>
+      </div>
+    </section>
+
+    <section id="limites" class="section wrap">
+      <div class="section-head">
+        <p class="eyebrow">09 — Limits</p>
+        <h2>What to keep in mind</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Seven cautions</h3>
+          <ol class="limits">
+            <li>These are <strong>predictions</strong>, not human labels.</li>
+            <li>The composition correction does not remove the <strong>genre</strong> of speech.</li>
+            <li>The sample is drawn by an unknown rule: monthly volumes are not real activity.</li>
+            <li>32 election tests, 64 periodicity tests and roughly 1,450 months were examined without global multiple-testing correction.</li>
+            <li>Absolute effects are small (0.003–0.02 on a 0–1 scale).</li>
+            <li>English arousal has no external validation on parliamentary speech.</li>
+            <li>The French NRC lexicon and speech excerpts are <strong>not published</strong> here.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Reproduce the analysis</h3>
+          <p>The code and reports are in the source repository: <code>scripts/export_site_data.py</code>
+            regenerates the site JSON from <code>parl_v1_donnees.xlsx</code>. The full commands
+            (prediction, series, STL, anomalies, periodicity, NRC, EDA) are in
+            <code>parl_v1_livrable/SYNTHESE.md</code>.</p>
+          <p class="caption">Sources cited in the report: EmoBank, GoEmotions, Europarl, NRC VAD v2.1.
+            French NRC lexicon: academic use only, not republished.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Parliaments in Perspective</strong> — a public restitution of valence / arousal prediction analyses.</p>
+      <p class="caption">Aggregated data only · no speech excerpts · model predictions, not ground truth.</p>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
