@@ -4,3 +4,4 @@ tabm_minimal/models*
 *.csv 
 *.xlsx
 __pycache__
+tabm_minimal/experiments
