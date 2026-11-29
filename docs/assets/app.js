@@ -266,7 +266,7 @@ async function renderElections() {
 
   const windows = { '[-3,-1]': '3 months before', '[0,+2]': 'election month + 2' };
   const tbody = document.querySelector('#placebo-table tbody');
-  tbody.innerHTML = placebo
+  if (tbody) tbody.innerHTML = placebo
     .filter((r) => r.group === group)
     .sort((a, b) => Number(a['p placebo (bilatéral)']) - Number(b['p placebo (bilatéral)']))
     .map((r) => {
