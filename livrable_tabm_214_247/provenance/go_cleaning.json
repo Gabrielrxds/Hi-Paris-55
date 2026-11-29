@@ -1,0 +1,45 @@
+{
+  "sources": {
+    "revision": "2adf640a14f11025ae5a9d0ec493b78530d276d3",
+    "files": [
+      {
+        "file": "train.tsv",
+        "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/train.tsv",
+        "sha256": "1c254a142be5c00e80d819b9ae1bbd36d94b2eeb8f4b1271846508d57e57d9c5",
+        "bytes": 3519053
+      },
+      {
+        "file": "dev.tsv",
+        "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/dev.tsv",
+        "sha256": "575489c079c9de1097062a01738f998590d6b7ead66dd1c9fd1d2ba01fd8bc62",
+        "bytes": 439059
+      },
+      {
+        "file": "emotions.txt",
+        "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/emotions.txt",
+        "sha256": "45c3ef86782d2a4d7fedcd6d8c111aa0d0e94720689bd164fac94fefb4495a89",
+        "bytes": 248
+      }
+    ]
+  },
+  "exclusions": [
+    {
+      "file": "train.tsv",
+      "original_rows": 43410,
+      "target_overlap_rows": 18,
+      "prior_split_overlap_rows": 18,
+      "within_split_repeated_rows": 354,
+      "empty_rows": 0,
+      "retained_rows": 43051
+    },
+    {
+      "file": "dev.tsv",
+      "original_rows": 5426,
+      "target_overlap_rows": 2,
+      "prior_split_overlap_rows": 50,
+      "within_split_repeated_rows": 9,
+      "empty_rows": 0,
+      "retained_rows": 5372
+    }
+  ]
+}

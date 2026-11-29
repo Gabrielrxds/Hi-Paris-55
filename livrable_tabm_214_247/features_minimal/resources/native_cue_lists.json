@@ -1,0 +1,150 @@
+{
+  "first_singular": [
+    "gwynedd",
+    "i",
+    "j",
+    "ma",
+    "me",
+    "mine",
+    "my"
+  ],
+  "first_plural": [
+    "nos",
+    "our",
+    "ours",
+    "us",
+    "we"
+  ],
+  "second_person": [
+    "ton",
+    "you",
+    "your",
+    "yours"
+  ],
+  "third_person": [
+    "he",
+    "il",
+    "it",
+    "sediment",
+    "she",
+    "son",
+    "their",
+    "theirs",
+    "them",
+    "they"
+  ],
+  "negations": [
+    "cannot",
+    "dail",
+    "ne",
+    "neither",
+    "never",
+    "no",
+    "nobody",
+    "non",
+    "none",
+    "nor",
+    "not",
+    "nothing"
+  ],
+  "obligation": [
+    "mandatory",
+    "must",
+    "oblige",
+    "ought",
+    "required",
+    "shall",
+    "should"
+  ],
+  "possibility": [
+    "can",
+    "could",
+    "may",
+    "maybe",
+    "might",
+    "perhaps",
+    "possible"
+  ],
+  "uncertainty": [
+    "apparently",
+    "likely",
+    "maybe",
+    "perhaps",
+    "possibly",
+    "supposedly",
+    "uncertain"
+  ],
+  "certainty": [
+    "always",
+    "certain",
+    "certainly",
+    "clearly",
+    "definitely",
+    "obviously",
+    "surely",
+    "undoubtedly"
+  ],
+  "contrast": [
+    "although",
+    "but",
+    "despite",
+    "however",
+    "nevertheless",
+    "or",
+    "whereas",
+    "yet"
+  ],
+  "cause": [
+    "because",
+    "car",
+    "consequence",
+    "consequently",
+    "debate-particularly",
+    "due",
+    "since",
+    "therefore",
+    "thus"
+  ],
+  "conditional": [
+    "condition",
+    "if",
+    "provided",
+    "unless",
+    "when",
+    "whenever",
+    "whether"
+  ],
+  "positive_frame": [
+    "benefit",
+    "chance",
+    "confidence",
+    "hope",
+    "improve",
+    "opportunity",
+    "progress",
+    "success",
+    "successful"
+  ],
+  "negative_frame": [
+    "accomplices",
+    "crisis",
+    "danger",
+    "disaster",
+    "failure",
+    "problem",
+    "terrible",
+    "threat",
+    "unacceptable"
+  ],
+  "address": [
+    "chair",
+    "colleagues",
+    "madam",
+    "mr",
+    "mrs",
+    "ms",
+    "president",
+    "sir",
+    "speaker"
+  ]
+}

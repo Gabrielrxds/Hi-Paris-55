@@ -1,0 +1,24 @@
+{
+  "dataset": "Yelp/yelp_review_full",
+  "revision": "c1f9ee939b7d05667af864ee1cb066393154bf85",
+  "files": [
+    {
+      "split": "test",
+      "file": "test.parquet",
+      "bytes": 23515519,
+      "sha256": "bf06d5969bff93ecd4a6d4b330643761ce108b42e9b8a894cf82c9df02a08540",
+      "rows": 50000,
+      "official_lfs_sha256_verified": true,
+      "url": "https://huggingface.co/datasets/Yelp/yelp_review_full/resolve/c1f9ee939b7d05667af864ee1cb066393154bf85/yelp_review_full/test-00000-of-00001.parquet"
+    },
+    {
+      "split": "train",
+      "file": "train.parquet",
+      "bytes": 299436850,
+      "sha256": "da3ca3dcc52b1e2e44195b53668610d645a59010a985dd45aa12e1109cd44601",
+      "rows": 650000,
+      "official_lfs_sha256_verified": true,
+      "url": "https://huggingface.co/datasets/Yelp/yelp_review_full/resolve/c1f9ee939b7d05667af864ee1cb066393154bf85/yelp_review_full/train-00000-of-00001.parquet"
+    }
+  ]
+}

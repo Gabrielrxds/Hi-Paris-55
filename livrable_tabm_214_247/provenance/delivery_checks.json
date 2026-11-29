@@ -1,0 +1,100 @@
+{
+  "reference_environment": {
+    "python": "3.13.5",
+    "torch": "2.8.0+cpu",
+    "threads": 4
+  },
+  "historical_submission_parity": {
+    "rows": 32,
+    "sources": [
+      "assemblee",
+      "senat",
+      "uk_commons",
+      "us_congress"
+    ],
+    "valence_max_abs_difference": 1.3915000041109238e-08,
+    "arousal_max_abs_difference": 0.0,
+    "absolute_tolerance": 2e-07
+  },
+  "training_feature_reconstruction": {
+    "rows": 8062,
+    "EN247_max_abs_difference": 0.0,
+    "FR_compatible247_max_abs_difference": 0.0
+  },
+  "exact_network_retraining": [
+    {
+      "target": "arousal",
+      "seed": 42,
+      "fold": 0,
+      "epochs": 84,
+      "state_dict_max_abs_difference": 0.0
+    },
+    {
+      "target": "valence",
+      "language": "en",
+      "seed": 17,
+      "epochs": 45,
+      "state_dict_max_abs_difference": 0.0
+    },
+    {
+      "target": "valence",
+      "language": "fr",
+      "seed": 42,
+      "epochs": 53,
+      "state_dict_max_abs_difference": 0.0
+    }
+  ],
+  "exact_french_student_retraining": {
+    "rows": 47569,
+    "go_fr_coefficients_and_intercept_equal": true,
+    "yelp_fr_coefficients_and_intercept_equal": true,
+    "fitted_vocabularies_equal": true
+  },
+  "english_teacher_smoke_training": {
+    "GoEmotions_rows": 515,
+    "Yelp_rows": 300,
+    "full_english_teachers_retrained_for_delivery_check": false
+  },
+  "original_english214_reconstruction": {
+    "rows": 8,
+    "max_abs_difference": 0.0
+  },
+  "streaming_augmentation": {
+    "rows": 32,
+    "batch_size": 7,
+    "arousal214_unchanged": true
+  },
+  "frozen_folds": {
+    "folds": 5,
+    "outer_group_overlap": false,
+    "inner_group_overlap": false
+  },
+  "integration_tests": {
+    "tests": 4,
+    "passed": true
+  },
+  "static_check": {
+    "command": "mypy --strict --follow-imports silent --ignore-missing-imports run.py pipeline test_pipeline.py",
+    "files": 9,
+    "passed": true
+  },
+  "source_submissions_sha256": {
+    "arousal214": "354660c4ccd9f43300489a0cbf810aa7941502288c319c26c189472458dfece5",
+    "valence247": "353d552d74204e9464cbe23aa5d44114c593383dac198016d77ec5027ffa997d"
+  },
+  "inference_progress": {
+    "enabled_by_default": true,
+    "rows": 32,
+    "batch_size": 7,
+    "predictions_match_reference": true,
+    "total_from_template_or_parquet": true
+  },
+  "inference_first10000": {
+    "rows": 10000,
+    "ids": "0..9999",
+    "source": "x_train_final.csv",
+    "language": "fr",
+    "CSV_and_Parquet_row_limits_checked": true,
+    "output_ids_and_finite_predictions_checked": true
+  }
+}

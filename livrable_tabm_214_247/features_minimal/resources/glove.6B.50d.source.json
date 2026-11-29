@@ -1,0 +1,8 @@
+{
+  "url": "https://downloads.cs.stanford.edu/nlp/data/glove.6B.zip",
+  "member": "glove.6B.50d.txt",
+  "compressed_bytes": 69182485,
+  "uncompressed_bytes": 171350079,
+  "crc32": "a09557c3",
+  "sha256": "d8f717f8dd4b545cb7f418ef9f3d0c3e6e68a6f48b97d32f8b7aae40cb31f96f"
+}

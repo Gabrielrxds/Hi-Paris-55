@@ -1,0 +1,30 @@
+{
+  "teacher_manifest_sha256": "401aad49b01e95c1343440c14785e8ed50f99779bc0b2ef2907cf75c00f81215",
+  "target_source_sha256": "04a14c9ca1776fd6edf2f70da59b4a2a94856016df16599d0968f3798761318a",
+  "stride": 40,
+  "europarl_source_sha256": "fec15e90752205d0d2aafdca9da0b8b119298554aaec54d038c1f3875599c485",
+  "xed_sources_sha256": "fd3cccd9eee72c6ea7d3f3b01bcd64515a9e39c648d3f173cfa97531da65ba20",
+  "alphas": [
+    10.0,
+    100.0
+  ],
+  "target_spaces": [
+    "scores",
+    "logits"
+  ],
+  "selection": "Mean of source-specific macro CCC on development pairs, with equal source weight.",
+  "code_sha256": {
+    "feature_audit\\run_french_emotion_transfer.py": "a2752398f19dd3fd207b260e06af368c86cc3176345fdf4773628e63fc47e4f6",
+    "feature_audit\\french_emotion_data.py": "1d3645d13720f1529c8fbe6d0e88769c877ce7f97c3d55a182de73c8f484542b",
+    "features_minimal\\french_emotion.py": "0db046870fad08bd51c58fc4e64517274417b0e5aeaf1f4401dc1c98c0eb8052"
+  },
+  "environment": {
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "pandas": "2.3.3",
+    "joblib": "1.5.2"
+  },
+  "uses_cnn": false,
+  "uses_downloaded_pretrained_model": false
+}

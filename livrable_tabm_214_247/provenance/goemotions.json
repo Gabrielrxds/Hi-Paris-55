@@ -1,0 +1,300 @@
+{
+  "fitting_contract": {
+    "external_sources_sha256": "4630affcf403724099a12fc91c18a61d395fc9f9855ba5d3d2ecbc9a6182573d",
+    "target_source_sha256": "04a14c9ca1776fd6edf2f70da59b4a2a94856016df16599d0968f3798761318a",
+    "encoder_code_sha256": "30b33c54bfa5ec5ee04c429ca180db5c24a0c650b096315e69b819aaec54567d",
+    "data_code_sha256": "97dbd4b5c5bc04495bd8a75c62efc72178fa64c6e6c1974c46f583a7156132b5",
+    "labels": [
+      "admiration",
+      "amusement",
+      "anger",
+      "annoyance",
+      "approval",
+      "caring",
+      "confusion",
+      "curiosity",
+      "desire",
+      "disappointment",
+      "disapproval",
+      "disgust",
+      "embarrassment",
+      "excitement",
+      "fear",
+      "gratitude",
+      "grief",
+      "joy",
+      "love",
+      "nervousness",
+      "optimism",
+      "pride",
+      "realization",
+      "relief",
+      "remorse",
+      "sadness",
+      "surprise",
+      "neutral"
+    ],
+    "settings": {
+      "word_max_features": 50000,
+      "char_max_features": 30000,
+      "logistic_C": 4.0,
+      "semantic_dimensions": 32,
+      "random_seed": 42,
+      "pretrained_assets": false
+    }
+  },
+  "model_sha256": "a82918999f260bb1215e3063114f96d451cbb27f30cc36d042c4212127ad5a4f",
+  "audit": {
+    "sources": {
+      "revision": "2adf640a14f11025ae5a9d0ec493b78530d276d3",
+      "files": [
+        {
+          "file": "train.tsv",
+          "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/train.tsv",
+          "sha256": "1c254a142be5c00e80d819b9ae1bbd36d94b2eeb8f4b1271846508d57e57d9c5",
+          "bytes": 3519053
+        },
+        {
+          "file": "dev.tsv",
+          "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/dev.tsv",
+          "sha256": "575489c079c9de1097062a01738f998590d6b7ead66dd1c9fd1d2ba01fd8bc62",
+          "bytes": 439059
+        },
+        {
+          "file": "emotions.txt",
+          "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/emotions.txt",
+          "sha256": "45c3ef86782d2a4d7fedcd6d8c111aa0d0e94720689bd164fac94fefb4495a89",
+          "bytes": 248
+        }
+      ]
+    },
+    "exclusions": [
+      {
+        "file": "train.tsv",
+        "original_rows": 43410,
+        "target_overlap_rows": 18,
+        "prior_split_overlap_rows": 18,
+        "within_split_repeated_rows": 354,
+        "empty_rows": 0,
+        "retained_rows": 43051
+      },
+      {
+        "file": "dev.tsv",
+        "original_rows": 5426,
+        "target_overlap_rows": 2,
+        "prior_split_overlap_rows": 50,
+        "within_split_repeated_rows": 9,
+        "empty_rows": 0,
+        "retained_rows": 5372
+      }
+    ]
+  },
+  "seconds": 32.85511970007792,
+  "external_dev": {
+    "rows": 5372,
+    "micro_f1_at_05": 0.4873745056282324,
+    "macro_f1_at_05": 0.3426997916210019,
+    "macro_average_precision": 0.4459237814136298,
+    "used_for_hyperparameter_or_threshold_selection": false,
+    "per_emotion": [
+      {
+        "emotion": "admiration",
+        "training_positives": 4104,
+        "dev_positives": 485,
+        "average_precision": 0.7135763307561774,
+        "f1_at_05": 0.6134969325153374
+      },
+      {
+        "emotion": "amusement",
+        "training_positives": 2319,
+        "dev_positives": 301,
+        "average_precision": 0.7508432562585788,
+        "f1_at_05": 0.6818181818181818
+      },
+      {
+        "emotion": "anger",
+        "training_positives": 1556,
+        "dev_positives": 192,
+        "average_precision": 0.43519951525317147,
+        "f1_at_05": 0.3511450381679389
+      },
+      {
+        "emotion": "annoyance",
+        "training_positives": 2459,
+        "dev_positives": 303,
+        "average_precision": 0.21071749079565777,
+        "f1_at_05": 0.10315186246418338
+      },
+      {
+        "emotion": "approval",
+        "training_positives": 2928,
+        "dev_positives": 394,
+        "average_precision": 0.2844703853108423,
+        "f1_at_05": 0.19831223628691982
+      },
+      {
+        "emotion": "caring",
+        "training_positives": 1074,
+        "dev_positives": 151,
+        "average_precision": 0.33051258279344947,
+        "f1_at_05": 0.20765027322404372
+      },
+      {
+        "emotion": "confusion",
+        "training_positives": 1362,
+        "dev_positives": 149,
+        "average_precision": 0.3401099283551964,
+        "f1_at_05": 0.22916666666666666
+      },
+      {
+        "emotion": "curiosity",
+        "training_positives": 2181,
+        "dev_positives": 247,
+        "average_precision": 0.44124216988949627,
+        "f1_at_05": 0.3710144927536232
+      },
+      {
+        "emotion": "desire",
+        "training_positives": 641,
+        "dev_positives": 76,
+        "average_precision": 0.5060089158485754,
+        "f1_at_05": 0.41509433962264153
+      },
+      {
+        "emotion": "disappointment",
+        "training_positives": 1265,
+        "dev_positives": 162,
+        "average_precision": 0.18482767459795402,
+        "f1_at_05": 0.05649717514124294
+      },
+      {
+        "emotion": "disapproval",
+        "training_positives": 2015,
+        "dev_positives": 292,
+        "average_precision": 0.26104136557944463,
+        "f1_at_05": 0.138328530259366
+      },
+      {
+        "emotion": "disgust",
+        "training_positives": 787,
+        "dev_positives": 96,
+        "average_precision": 0.39251549528488694,
+        "f1_at_05": 0.3511450381679389
+      },
+      {
+        "emotion": "embarrassment",
+        "training_positives": 301,
+        "dev_positives": 35,
+        "average_precision": 0.5180782567251967,
+        "f1_at_05": 0.4
+      },
+      {
+        "emotion": "excitement",
+        "training_positives": 835,
+        "dev_positives": 94,
+        "average_precision": 0.2471780748831038,
+        "f1_at_05": 0.16806722689075632
+      },
+      {
+        "emotion": "fear",
+        "training_positives": 593,
+        "dev_positives": 89,
+        "average_precision": 0.6003798280424676,
+        "f1_at_05": 0.4444444444444444
+      },
+      {
+        "emotion": "gratitude",
+        "training_positives": 2586,
+        "dev_positives": 341,
+        "average_precision": 0.945898142705901,
+        "f1_at_05": 0.9021406727828746
+      },
+      {
+        "emotion": "grief",
+        "training_positives": 77,
+        "dev_positives": 13,
+        "average_precision": 0.2306924902400901,
+        "f1_at_05": 0.0
+      },
+      {
+        "emotion": "joy",
+        "training_positives": 1429,
+        "dev_positives": 170,
+        "average_precision": 0.5101847324064736,
+        "f1_at_05": 0.38095238095238093
+      },
+      {
+        "emotion": "love",
+        "training_positives": 2046,
+        "dev_positives": 244,
+        "average_precision": 0.7537032605423282,
+        "f1_at_05": 0.7024608501118568
+      },
+      {
+        "emotion": "nervousness",
+        "training_positives": 163,
+        "dev_positives": 21,
+        "average_precision": 0.2439556468287903,
+        "f1_at_05": 0.08695652173913043
+      },
+      {
+        "emotion": "optimism",
+        "training_positives": 1572,
+        "dev_positives": 209,
+        "average_precision": 0.5628299191261625,
+        "f1_at_05": 0.49838187702265374
+      },
+      {
+        "emotion": "pride",
+        "training_positives": 110,
+        "dev_positives": 15,
+        "average_precision": 0.46791016492785437,
+        "f1_at_05": 0.3333333333333333
+      },
+      {
+        "emotion": "realization",
+        "training_positives": 1107,
+        "dev_positives": 127,
+        "average_precision": 0.208797322016419,
+        "f1_at_05": 0.19310344827586207
+      },
+      {
+        "emotion": "relief",
+        "training_positives": 153,
+        "dev_positives": 18,
+        "average_precision": 0.1229748465334224,
+        "f1_at_05": 0.0
+      },
+      {
+        "emotion": "remorse",
+        "training_positives": 543,
+        "dev_positives": 68,
+        "average_precision": 0.6960055004823126,
+        "f1_at_05": 0.49504950495049505
+      },
+      {
+        "emotion": "sadness",
+        "training_positives": 1315,
+        "dev_positives": 142,
+        "average_precision": 0.48425061012585147,
+        "f1_at_05": 0.42592592592592593
+      },
+      {
+        "emotion": "surprise",
+        "training_positives": 1053,
+        "dev_positives": 129,
+        "average_precision": 0.42487238115575854,
+        "f1_at_05": 0.2742857142857143
+      },
+      {
+        "emotion": "neutral",
+        "training_positives": 14137,
+        "dev_positives": 1758,
+        "average_precision": 0.6170895921160708,
+        "f1_at_05": 0.5736714975845411
+      }
+    ]
+  },
+  "official_external_test_downloaded": false,
+  "emotion_scores_are_vad_labels": false
+}

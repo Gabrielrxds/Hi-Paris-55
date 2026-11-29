@@ -1,0 +1,40 @@
+{
+  "valence": {
+    "candidate": "b9086a3be82bf0bc",
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.0012699289780463965,
+      "weight_decay": 0.00010726959210813685,
+      "mse_weight": 0.25,
+      "width": 96,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "ensemble_OOF_CCC": 0.6082785709709316,
+    "search_best_trial": 5,
+    "search_best_seed42_CCC": 0.6057398446690687,
+    "selected_trial": 5
+  },
+  "arousal": {
+    "candidate": "6396502c0bbe838b",
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "ensemble_OOF_CCC": 0.48651818233156163,
+    "search_best_trial": 9,
+    "search_best_seed42_CCC": 0.4830331861908508,
+    "selected_trial": 7
+  }
+}

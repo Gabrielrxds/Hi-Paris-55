@@ -1,0 +1,50 @@
+{
+  "fitting_contract": {
+    "sample_contract_sha256": "6088eeb3349e214e73ea9af967b3e7fa38b840681356c62dacb183e2d2d5dbba",
+    "sample_audit_sha256": "27e4ae585f673788d9aded2b29099ed032c84b141476a01d52b0f9082e9f486a",
+    "code_sha256": "d030927bb1e34dd3313ae6fbb473f14b657634451bb1c07526663a30221233d5",
+    "runner_sha256": "c2aff246d228bdb3038f09b1e34a86ce308a8b9f7e6c1f655b8fe8298f6bf7d1",
+    "word_features": 50000,
+    "char_features": 30000,
+    "logistic_C": 4.0,
+    "solver": "liblinear",
+    "max_iter": 300,
+    "labels": [
+      "star_1",
+      "star_2",
+      "star_3",
+      "star_4",
+      "star_5"
+    ],
+    "fitting_rows": 200000,
+    "dev_used_for_parameter_selection": false,
+    "pretrained_assets": false
+  },
+  "model_sha256": "6cc4a198616bd4a2c9ee7c83a54ba44bd90de29308b14d8340a3494fcd768293",
+  "classification_metrics": {
+    "development": {
+      "rows": 25000,
+      "accuracy": 0.602,
+      "macro_F1": 0.5989296515148957,
+      "expected_rating_MAE_stars": 0.5201758764933134,
+      "quadratic_weighted_kappa": 0.8396903286348263,
+      "log_loss": 0.9341840092587514
+    },
+    "official_test": {
+      "rows": 50000,
+      "accuracy": 0.59612,
+      "macro_F1": 0.5933735274721512,
+      "expected_rating_MAE_stars": 0.5269870308251973,
+      "quadratic_weighted_kappa": 0.8302448434049928,
+      "log_loss": 0.946815520418958
+    }
+  },
+  "seconds": 541.1796503999503,
+  "labels_are_VA": false,
+  "original_execution_runner_sha256": "82365c772eb0b029c3a2d8142cd64e4d0419b56861b1c147eaae28577d271c73",
+  "compatible_reproduction_revision": {
+    "reason": "Only export simplex assertion tolerance changed from 2e-7 to 5e-7; fitting and inference AST unchanged. Original execution metadata and source archived.",
+    "original_manifest_sha256": "fe9578dd5f3c54dc29b5ebeefeaecac1f3526d4960c6d52dfd79676132cdb2b2",
+    "model_weights_changed": false
+  }
+}

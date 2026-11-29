@@ -1,0 +1,144 @@
+{
+  "model_sha256": "847113a147a2e8ec0e83e5f6d0f646d1c411acb7c040d478bb296159fe47b006",
+  "contract_sha256": "0baf2ec06595cba0855e6ee9eb85e056ee9525b4363c05b5202896598df7f662",
+  "selected_alpha": 1.0,
+  "selection_CCC": 0.31757541010840395,
+  "refit_rows": 47569,
+  "test_fidelity": {
+    "europarl": {
+      "rows": 4919,
+      "macro_CCC": 0.4990714774889134,
+      "macro_Pearson": 0.5173538143034524,
+      "macro_Spearman": 0.5272918711766954,
+      "RMSE": 0.14262886001985703,
+      "per_emotion": [
+        {
+          "emotion": "star_1",
+          "CCC": 0.5430162236051499,
+          "Pearson": 0.5565715843341101,
+          "Spearman": 0.5442966096424172,
+          "RMSE": 0.17249978100354724,
+          "teacher_mean": 0.289935050645312,
+          "student_mean": 0.2945098813118053,
+          "teacher_std": 0.19909903745545413,
+          "student_std": 0.15953975954498537
+        },
+        {
+          "emotion": "star_2",
+          "CCC": 0.4631471989781846,
+          "Pearson": 0.4876011331240874,
+          "Spearman": 0.5107727693043832,
+          "RMSE": 0.129743241954297,
+          "teacher_mean": 0.1732094210571736,
+          "student_mean": 0.16736717108236848,
+          "teacher_std": 0.1432077337307103,
+          "student_std": 0.10398534471667444
+        },
+        {
+          "emotion": "star_3",
+          "CCC": 0.4489184145399411,
+          "Pearson": 0.46559464511164556,
+          "Spearman": 0.4821329954975655,
+          "RMSE": 0.12927476283266026,
+          "teacher_mean": 0.16178297079935527,
+          "student_mean": 0.16856358496502155,
+          "teacher_std": 0.138109025992388,
+          "student_std": 0.1058568546966739
+        },
+        {
+          "emotion": "star_4",
+          "CCC": 0.49810862923567556,
+          "Pearson": 0.5179925755636503,
+          "Spearman": 0.5193992149608793,
+          "RMSE": 0.13657405099684997,
+          "teacher_mean": 0.19666496775207995,
+          "student_mean": 0.20106009221932064,
+          "teacher_std": 0.15374102537979137,
+          "student_std": 0.11622710372737657
+        },
+        {
+          "emotion": "star_5",
+          "CCC": 0.542166921085616,
+          "Pearson": 0.5590091333837688,
+          "Spearman": 0.5798577664782315,
+          "RMSE": 0.1405739647395851,
+          "teacher_mean": 0.1784075906615896,
+          "student_mean": 0.16849928032012337,
+          "teacher_std": 0.16304668986875576,
+          "student_std": 0.12837331346703096
+        }
+      ]
+    },
+    "xed": {
+      "rows": 263,
+      "macro_CCC": 0.09148324789729942,
+      "macro_Pearson": 0.09521736787629545,
+      "macro_Spearman": 0.10382655686402817,
+      "RMSE": 0.20090628348391149,
+      "per_emotion": [
+        {
+          "emotion": "star_1",
+          "CCC": 0.033167116278119406,
+          "Pearson": 0.034319216681159975,
+          "Spearman": 0.06440592322083047,
+          "RMSE": 0.251406632796867,
+          "teacher_mean": 0.2459692600251356,
+          "student_mean": 0.2542002442834665,
+          "teacher_std": 0.20228273216600764,
+          "student_std": 0.15616495834981753
+        },
+        {
+          "emotion": "star_2",
+          "CCC": 0.1383131625959508,
+          "Pearson": 0.14173029486533106,
+          "Spearman": 0.14964853304765646,
+          "RMSE": 0.15843300222538634,
+          "teacher_mean": 0.16081393438129343,
+          "student_mean": 0.17269125047490397,
+          "teacher_std": 0.13165444803989482,
+          "student_std": 0.10796354437506893
+        },
+        {
+          "emotion": "star_3",
+          "CCC": 0.08305904491845875,
+          "Pearson": 0.08871170432939132,
+          "Spearman": 0.06866798774615218,
+          "RMSE": 0.2041774740676369,
+          "teacher_mean": 0.21541474230973467,
+          "student_mean": 0.1989171758804031,
+          "teacher_std": 0.17373824420346312,
+          "student_std": 0.12250529731145952
+        },
+        {
+          "emotion": "star_4",
+          "CCC": 0.05783903313161566,
+          "Pearson": 0.061475407709934156,
+          "Spearman": 0.08667209347121109,
+          "RMSE": 0.18448960791328134,
+          "teacher_mean": 0.2045507866129219,
+          "student_mean": 0.18350828231485852,
+          "teacher_std": 0.1525572280057499,
+          "student_std": 0.11139752200082607
+        },
+        {
+          "emotion": "star_5",
+          "CCC": 0.1450378825623525,
+          "Pearson": 0.14985021579566069,
+          "Spearman": 0.14973824683429068,
+          "RMSE": 0.19438494325318567,
+          "teacher_mean": 0.17325127506699456,
+          "student_mean": 0.19068305956787596,
+          "teacher_std": 0.1638961627661817,
+          "student_std": 0.13049794387416455
+        }
+      ]
+    }
+  },
+  "scores_are_human_French_VA": false,
+  "original_execution_contract_sha256": "9e7b6a070e4c8bf158fcf37420d330ae6e32e4fb6c818dfa6a914d13e29a2763",
+  "compatible_reproduction_revision": {
+    "reason": "Upstream manifest/source numeric-export validation revision only; fitted models unchanged.",
+    "original_manifest_sha256": "31d44c9cb59f808d96e6eb63bbf4c32141408c8c8edd0c22d7b76f1361c15704",
+    "model_weights_changed": false
+  }
+}

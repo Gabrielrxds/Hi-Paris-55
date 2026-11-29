@@ -1,0 +1,6 @@
+{
+  "emobank_train214.parquet": "60146f4473304e3a08055258f8aa655699a3c65fc4b2cf3673df0d7862828440",
+  "goemotions.parquet": "6182b23dd028c23f84bfa7784bbf0a87997466e0b7005c3d5066ff8ed37d5808",
+  "parallel_fr_en.parquet": "63d7587b821dc68bf55d411bb4c2d0b5f4c7270bcc336d5d8fe20efda7a81c86",
+  "yelp.parquet": "e7fabe281ef2971448f7765e4743980f024c5c00c5008a91eaf98e3987460d8c"
+}

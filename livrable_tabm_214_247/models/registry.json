@@ -1,0 +1,500 @@
+[
+  {
+    "path": "tabm/arousal_all_seed42_fold0.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 42,
+    "fold": 0,
+    "epochs": 84,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "9d19143b3d90f5ddc955beb5e4d940b544731edd430cc87a140c90a3c78ea97a"
+  },
+  {
+    "path": "tabm/arousal_all_seed42_fold1.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 42,
+    "fold": 1,
+    "epochs": 66,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "818976911c73834a9789a16697e72adf8dfaedb73ec6b8b0d30c06672598c8dd"
+  },
+  {
+    "path": "tabm/arousal_all_seed42_fold2.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 42,
+    "fold": 2,
+    "epochs": 64,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "3fe4c7744181732339fd26e089bccff8794df780f3f2387d4a89001fbb900429"
+  },
+  {
+    "path": "tabm/arousal_all_seed42_fold3.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 42,
+    "fold": 3,
+    "epochs": 72,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "08995d3cfa03a2f695968e51dee74c2b0cede20d95efa62938922ba0ab6c69df"
+  },
+  {
+    "path": "tabm/arousal_all_seed42_fold4.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 42,
+    "fold": 4,
+    "epochs": 45,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "035e89434d52955428233f787260ddaa3ad0cc92120008641b80054938968c13"
+  },
+  {
+    "path": "tabm/arousal_all_seed17_fold0.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 17,
+    "fold": 0,
+    "epochs": 93,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "631e721e08377338b80a7aab87e9431078cdc53932b9b844a6fe43d75190c60f"
+  },
+  {
+    "path": "tabm/arousal_all_seed17_fold1.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 17,
+    "fold": 1,
+    "epochs": 70,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "aeaffaca3b1a4d510404cf2532f3c093de13c9f7177cb7adc5cd267d3682319e"
+  },
+  {
+    "path": "tabm/arousal_all_seed17_fold2.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 17,
+    "fold": 2,
+    "epochs": 86,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "85adebd0682feee2b67e3afcce470425d230d6bcd9d71f6fe3f14f84ec4ee6ee"
+  },
+  {
+    "path": "tabm/arousal_all_seed17_fold3.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 17,
+    "fold": 3,
+    "epochs": 92,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "0a240106aef728b2ebabefe3d0a3b5a655bec3c998e00bd37567e1225a61239f"
+  },
+  {
+    "path": "tabm/arousal_all_seed17_fold4.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 17,
+    "fold": 4,
+    "epochs": 92,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "9ccb4b506d83ec28ade7056881ed2f668e03e3f043f544d6256223751a1a3a4e"
+  },
+  {
+    "path": "tabm/arousal_all_seed73_fold0.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 73,
+    "fold": 0,
+    "epochs": 93,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "6fa5324a9809ada73fef03f9d47915aa1a66f94a93d6880f75e7cb7751ca480f"
+  },
+  {
+    "path": "tabm/arousal_all_seed73_fold1.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 73,
+    "fold": 1,
+    "epochs": 53,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "19ea4e0c19c1cafed0134aeb3f374a3d84baa6276fc15039044448ee47e6dc9c"
+  },
+  {
+    "path": "tabm/arousal_all_seed73_fold2.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 73,
+    "fold": 2,
+    "epochs": 62,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "6515392c8e36ea9fd02d464e55532c880be253848dfdb0d1e85f4f8239ebf923"
+  },
+  {
+    "path": "tabm/arousal_all_seed73_fold3.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 73,
+    "fold": 3,
+    "epochs": 66,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "5639d16ea67a4340408304758858b7650bf5add2a06bf9e90c66118310b56d8d"
+  },
+  {
+    "path": "tabm/arousal_all_seed73_fold4.pt",
+    "target": "arousal",
+    "language": "all",
+    "seed": 73,
+    "fold": 4,
+    "epochs": 98,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.00047304900827403344,
+      "weight_decay": 0.020028387573425156,
+      "mse_weight": 0.25,
+      "width": 64,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.1
+    },
+    "inner_durations": null,
+    "sha256": "5651d29bc356850595ab1dda9c4a4024a6cdb8c81c84e60f611b538d63fb911e"
+  },
+  {
+    "path": "tabm/valence_fr_seed42.pt",
+    "target": "valence",
+    "language": "fr",
+    "seed": 42,
+    "fold": null,
+    "epochs": 53,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.0007481533138752128,
+      "weight_decay": 0.0004905767650300285,
+      "mse_weight": 0.25,
+      "width": 96,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.2
+    },
+    "inner_durations": [
+      50,
+      53,
+      84,
+      79,
+      37
+    ],
+    "sha256": "e9fc74135d23f4b91dd0553381d2046599e75d37b88fc30a0628fb5dc494107c"
+  },
+  {
+    "path": "tabm/valence_fr_seed17.pt",
+    "target": "valence",
+    "language": "fr",
+    "seed": 17,
+    "fold": null,
+    "epochs": 63,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.0007481533138752128,
+      "weight_decay": 0.0004905767650300285,
+      "mse_weight": 0.25,
+      "width": 96,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.2
+    },
+    "inner_durations": [
+      43,
+      72,
+      63,
+      73,
+      18
+    ],
+    "sha256": "aaea340b4f2563fd1fa39d7cf088f06dfb04239a87f70f46640ebf6432f410cd"
+  },
+  {
+    "path": "tabm/valence_fr_seed73.pt",
+    "target": "valence",
+    "language": "fr",
+    "seed": 73,
+    "fold": null,
+    "epochs": 64,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.0007481533138752128,
+      "weight_decay": 0.0004905767650300285,
+      "mse_weight": 0.25,
+      "width": 96,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.2
+    },
+    "inner_durations": [
+      41,
+      64,
+      62,
+      67,
+      99
+    ],
+    "sha256": "799f164fea9918e813a62f687ea5499c7511a0a5542827c3d6beb7a7ff8c26e5"
+  },
+  {
+    "path": "tabm/valence_en_seed17.pt",
+    "target": "valence",
+    "language": "en",
+    "seed": 17,
+    "fold": null,
+    "epochs": 45,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.0007481533138752128,
+      "weight_decay": 0.0004905767650300285,
+      "mse_weight": 0.25,
+      "width": 96,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.2
+    },
+    "inner_durations": [
+      37,
+      45,
+      63,
+      60,
+      18
+    ],
+    "sha256": "9d25c06a9098d5ba2c2fad32cb6d9b01cc889cdf3b04daa0f7e2ff16a2b1e614"
+  },
+  {
+    "path": "tabm/valence_en_seed42.pt",
+    "target": "valence",
+    "language": "en",
+    "seed": 42,
+    "fold": null,
+    "epochs": 46,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.0007481533138752128,
+      "weight_decay": 0.0004905767650300285,
+      "mse_weight": 0.25,
+      "width": 96,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.2
+    },
+    "inner_durations": [
+      46,
+      70,
+      53,
+      44,
+      19
+    ],
+    "sha256": "21a19ec972a6cd56445ffe1a1cfd56afb8033380df8da437c4bab49cf4334444"
+  },
+  {
+    "path": "tabm/valence_en_seed73.pt",
+    "target": "valence",
+    "language": "en",
+    "seed": 73,
+    "fold": null,
+    "epochs": 62,
+    "configuration": {
+      "epochs": 100,
+      "patience": 15,
+      "batch_size": 1024,
+      "learning_rate": 0.0007481533138752128,
+      "weight_decay": 0.0004905767650300285,
+      "mse_weight": 0.25,
+      "width": 96,
+      "blocks": 3,
+      "members": 8,
+      "dropout": 0.2
+    },
+    "inner_durations": [
+      41,
+      64,
+      62,
+      62,
+      52
+    ],
+    "sha256": "251cb9afa98adec58ddc0aebe6ec04d2e8770e7385cecde0e732885858f140ae"
+  }
+]

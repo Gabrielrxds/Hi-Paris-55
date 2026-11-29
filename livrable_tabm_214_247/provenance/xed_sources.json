@@ -1,0 +1,29 @@
+{
+  "revision": "76666d251f147cf518071bef4f8415dab6b96115",
+  "files": [
+    {
+      "file": "xed_fr.tsv",
+      "url": "https://raw.githubusercontent.com/Helsinki-NLP/XED/76666d251f147cf518071bef4f8415dab6b96115/Projections/fr-projections.tsv",
+      "sha256": "261c9ed2de974d8e38882699825bd2905ae0482c620dd15200bc5f43055b04b6",
+      "bytes": 349661
+    },
+    {
+      "file": "xed_pairs_fr.txt",
+      "url": "https://raw.githubusercontent.com/Helsinki-NLP/XED/76666d251f147cf518071bef4f8415dab6b96115/subtitle-retrieval/students/pairs-fr.txt",
+      "sha256": "572fb2f3065fcfa7eabb6e1cb4ea168542acb774e6ee4c16d5c688c21908b7a2",
+      "bytes": 1618676
+    },
+    {
+      "file": "xed_en.tsv",
+      "url": "https://raw.githubusercontent.com/Helsinki-NLP/XED/76666d251f147cf518071bef4f8415dab6b96115/AnnotatedData/en-annotated.tsv",
+      "sha256": "26ac0254fbdb8b09cf2b00d44041d9084ece31bd200ae7c0e0662fbd8b037d98",
+      "bytes": 783663
+    },
+    {
+      "file": "xed_pairs_en.txt",
+      "url": "https://raw.githubusercontent.com/Helsinki-NLP/XED/76666d251f147cf518071bef4f8415dab6b96115/subtitle-retrieval/students/pairs-en.txt",
+      "sha256": "d4729c6db72fb88dd5a9b9960e8a560f48ea486a68ab8cc295be9f2d35d622f7",
+      "bytes": 3004169
+    }
+  ]
+}

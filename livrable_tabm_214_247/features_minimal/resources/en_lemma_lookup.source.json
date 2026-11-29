@@ -1,0 +1,17 @@
+{
+  "commit": "180c5da7bead0535aee0b493910f8520bac7d966",
+  "files": [
+    {
+      "file": "en_lemma_lookup.json.gz",
+      "url": "https://raw.githubusercontent.com/explosion/spacy-lookups-data/180c5da7bead0535aee0b493910f8520bac7d966/spacy_lookups_data/data/en_lemma_lookup.json",
+      "sha256": "f597faa978667f2d06373d8f845d9b856ca99c8e1c7997d394ee2f2b1294af34",
+      "bytes": 204898
+    },
+    {
+      "file": "en_lemma_lookup.LICENSE",
+      "url": "https://raw.githubusercontent.com/explosion/spacy-lookups-data/180c5da7bead0535aee0b493910f8520bac7d966/LICENSE",
+      "sha256": "f7f74ea82f9a10d7ce2ba05dd7e460c8c2bb42a6cc7d9ae71ab35661b5f71c9b",
+      "bytes": 1073
+    }
+  ]
+}

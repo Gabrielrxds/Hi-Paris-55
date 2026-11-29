@@ -1,0 +1,60 @@
+# Environnements et caches Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Datasets et exports volumineux
+/data/
+/train.csv
+*.parquet
+!examples/*.parquet
+/datasets_augmente/
+/dataset247/
+
+# Poids : conserver les registres JSON, schemas et hyperparametres dans Git
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.joblib
+*.pkl
+*.pickle
+/models_retrained*/
+
+# GloVe : conserver les autres lexiques, licences et metadonnees de provenance
+/features_minimal/resources/glove*.txt
+
+# Predictions, soumissions et autres sorties generees
+/predictions*.csv
+/predictions*.json
+/submission*.csv
+/submission*.json
+/sortie_exemple.csv
+/sortie_exemple.json
+/outputs/
+/runs/
+/results/
+*.log
+*.tmp
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Fichiers locaux des editeurs et du systeme
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

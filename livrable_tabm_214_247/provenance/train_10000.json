@@ -1,0 +1,12 @@
+{
+  "source": "Hi!ckathon-Challenge/x_train_final.csv",
+  "selection": "pd.read_csv(source, nrows=10000, dtype={\"id\": str}, keep_default_na=False)",
+  "rows": 10000,
+  "columns": 218,
+  "first_id": "0",
+  "last_id": "9999",
+  "sources": {
+    "assemblee": 10000
+  },
+  "sha256": "c4242d63b93c017f862bfd08ae03f6f7b4d9e3a9454e171c1dc25681d1a3c228"
+}

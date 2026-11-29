@@ -1,0 +1,10 @@
+{
+  "sources_sha256": "8de6c21e457536195293ea235f767562f636365d87770f1e6aaff5537d8a1bb3",
+  "emobank_sha256": "2d9dcf6dcd8f19538a941b577a4d0c4c835b401649fd4ab7f0685d8188ca98ca",
+  "bridge_sha256": "63d7587b821dc68bf55d411bb4c2d0b5f4c7270bcc336d5d8fe20efda7a81c86",
+  "code_sha256": "10d95ffb1c668113e5c0ec85fe35975a2d1f97bd0035bf1a663bb1ca5dccce39",
+  "train_per_class": 40000,
+  "dev_per_class": 5000,
+  "seed": 20261129,
+  "overlaps": "Exclude all EmoBank split texts, bilingual bridge English texts and official Yelp test keys from Yelp fitting/development; discard within-source duplicates including all copies."
+}

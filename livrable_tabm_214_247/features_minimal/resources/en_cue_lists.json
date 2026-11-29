@@ -1,0 +1,288 @@
+{
+  "pronoun_i": [
+    "i",
+    "me",
+    "mine",
+    "my",
+    "myself"
+  ],
+  "pronoun_we": [
+    "our",
+    "ours",
+    "ourselves",
+    "us",
+    "we"
+  ],
+  "pronoun_you": [
+    "you",
+    "your",
+    "yours",
+    "yourself"
+  ],
+  "pronoun_they": [
+    "their",
+    "theirs",
+    "them",
+    "themselves",
+    "they"
+  ],
+  "possessive": [
+    "her",
+    "his",
+    "its",
+    "mine",
+    "my",
+    "our",
+    "ours",
+    "their",
+    "theirs",
+    "your",
+    "yours"
+  ],
+  "negation": [
+    "cannot",
+    "neither",
+    "never",
+    "no",
+    "nobody",
+    "none",
+    "nor",
+    "not",
+    "nothing"
+  ],
+  "hedging": [
+    "apparently",
+    "arguably",
+    "could",
+    "likely",
+    "may",
+    "maybe",
+    "might",
+    "perhaps",
+    "possibly",
+    "probably",
+    "seemingly",
+    "uncertain"
+  ],
+  "certainty": [
+    "absolutely",
+    "always",
+    "certainly",
+    "clearly",
+    "definitely",
+    "obviously",
+    "surely",
+    "undoubtedly"
+  ],
+  "obligation": [
+    "mandatory",
+    "must",
+    "necessary",
+    "need",
+    "needs",
+    "ought",
+    "require",
+    "required",
+    "shall",
+    "should"
+  ],
+  "permission": [
+    "allow",
+    "allowed",
+    "can",
+    "eligible",
+    "entitled",
+    "may",
+    "permit",
+    "permitted"
+  ],
+  "future": [
+    "forthcoming",
+    "future",
+    "going",
+    "next",
+    "shall",
+    "soon",
+    "tomorrow",
+    "will"
+  ],
+  "past": [
+    "did",
+    "earlier",
+    "formerly",
+    "had",
+    "past",
+    "previously",
+    "was",
+    "were",
+    "yesterday"
+  ],
+  "conditional": [
+    "assuming",
+    "if",
+    "otherwise",
+    "provided",
+    "suppose",
+    "unless",
+    "whenever",
+    "whether"
+  ],
+  "contrast": [
+    "although",
+    "but",
+    "despite",
+    "however",
+    "instead",
+    "nevertheless",
+    "nonetheless",
+    "whereas",
+    "yet"
+  ],
+  "causal": [
+    "because",
+    "consequently",
+    "debate-particularly",
+    "due",
+    "owing",
+    "since",
+    "therefore",
+    "thus"
+  ],
+  "consequence": [
+    "consequently",
+    "debate-particularly",
+    "effect",
+    "impact",
+    "implies",
+    "outcome",
+    "result",
+    "therefore"
+  ],
+  "additive": [
+    "additionally",
+    "also",
+    "and",
+    "besides",
+    "furthermore",
+    "likewise",
+    "moreover"
+  ],
+  "positive_frame": [
+    "benefit",
+    "better",
+    "hope",
+    "improve",
+    "opportunity",
+    "progress",
+    "success",
+    "successful",
+    "trust",
+    "welcome"
+  ],
+  "negative_frame": [
+    "crisis",
+    "danger",
+    "failure",
+    "fear",
+    "harmful",
+    "problem",
+    "threat",
+    "unacceptable",
+    "worse"
+  ],
+  "thanks": [
+    "appreciate",
+    "congratulate",
+    "grateful",
+    "thank",
+    "thanks",
+    "welcome"
+  ],
+  "confrontation": [
+    "accuse",
+    "attack",
+    "blame",
+    "condemn",
+    "criticize",
+    "oppose",
+    "protest",
+    "reject",
+    "unacceptable"
+  ],
+  "cooperation": [
+    "agree",
+    "collaborate",
+    "consensus",
+    "cooperation",
+    "partner",
+    "support",
+    "together",
+    "unite"
+  ],
+  "evidence": [
+    "data",
+    "demonstrates",
+    "evidence",
+    "fact",
+    "figures",
+    "proof",
+    "report",
+    "research",
+    "statistics",
+    "study"
+  ],
+  "comparison": [
+    "better",
+    "compared",
+    "fewer",
+    "greater",
+    "higher",
+    "less",
+    "lower",
+    "more",
+    "than",
+    "worse"
+  ],
+  "polite_address": [
+    "chair",
+    "colleague",
+    "madam",
+    "mr",
+    "mrs",
+    "ms",
+    "president",
+    "sir",
+    "speaker"
+  ],
+  "emphasis": [
+    "absolutely",
+    "entirely",
+    "extremely",
+    "indeed",
+    "particularly",
+    "precisely",
+    "really",
+    "truly"
+  ],
+  "intensifier": [
+    "absolutely",
+    "deeply",
+    "entirely",
+    "extremely",
+    "highly",
+    "really",
+    "strongly",
+    "utterly",
+    "very"
+  ],
+  "downtoner": [
+    "barely",
+    "mildly",
+    "partially",
+    "partly",
+    "rather",
+    "relatively",
+    "slightly",
+    "somewhat"
+  ]
+}
