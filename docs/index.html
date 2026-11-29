@@ -150,7 +150,24 @@
 
       <div class="controls">
         <label>Measure <select id="elec-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (adjusted)</option><option value="Ares">Arousal (adjusted)</option></select></label>
-        <label>Detailed panel <select id="elec-group">
+      </div>
+
+      <h3 class="sub-title">One chamber at a time, on a common scale</h3>
+      <div class="tabs" id="elec-tabs" role="tablist" aria-label="Choose a chamber">
+        <button type="button" class="btn active" role="tab" aria-selected="true" data-group="uk">House of Commons (UK)</button>
+        <button type="button" class="btn" role="tab" aria-selected="false" data-group="us_all">Congress (US)</button>
+        <button type="button" class="btn" role="tab" aria-selected="false" data-group="fr_an">National Assembly (FR)</button>
+        <button type="button" class="btn" role="tab" aria-selected="false" data-group="fr_se_pres">Senate (FR)</button>
+      </div>
+      <div id="chart-elections-compare" class="chart chart-lg" role="img" aria-label="Election event study for the four chambers on the same scale"></div>
+      <p class="caption">The vertical scale stays the same from one chamber to the next, so amplitudes can be compared. Shaded band =
+        the three months before the vote. Gaps mean the chamber was not sitting (too few speeches to measure). Congress drifts up around November elections, but no more than around random dates;
+        the British peak at month 0 is made of post-election speeches; the French curves rest on the one or two
+        elections before which the chamber still sat.</p>
+
+      <h3 class="sub-title">One group in detail, with its uncertainty</h3>
+      <div class="controls">
+        <label>Group of elections <select id="elec-group">
           <option value="uk">House of Commons — general elections (8)</option>
           <option value="us_pres">Congress — presidential elections (8)</option>
           <option value="us_mid">Congress — midterms (8)</option>
@@ -160,15 +177,6 @@
           <option value="fr_se_sen">Senate — Senate elections (9)</option>
         </select></label>
       </div>
-
-      <h3 class="sub-title">The four chambers on the same scale</h3>
-      <div id="chart-elections-compare" class="chart chart-lg" role="img" aria-label="Election event study for the four chambers on the same scale"></div>
-      <p class="caption">Shaded band = the three months before the vote. Gaps mean the chamber was not sitting (too few
-        speeches to measure). Congress drifts up around November elections, but no more than around random dates;
-        the British peak at month 0 is made of post-election speeches; the French curves rest on the one or two
-        elections before which the chamber still sat.</p>
-
-      <h3 class="sub-title">One group in detail, with its uncertainty</h3>
       <div id="chart-elections" class="chart chart-lg" role="img" aria-label="Detailed election event study"></div>
 
       <div class="grid-2">

@@ -182,32 +182,56 @@ function windowShapes() {
   }];
 }
 
+let compareGroup = 'uk';
+
 function renderElectionCompare(rows, target) {
-  const traces = COMPARE_GROUPS.map((g) => {
-    const src = GROUPS[g][0];
-    const s = electionSeries(rows, g, target);
-    return {
-      x: s.map((r) => r.k),
-      y: s.map((r) => r.mean),
-      type: 'scatter',
-      mode: 'lines+markers',
-      name: GROUPS[g][1],
-      connectgaps: false,
-      line: { color: CHAMBER_COLOR[src], width: 2.4, dash: src === 'senat' ? 'dot' : 'solid' },
-      marker: { size: 5 },
-      hovertemplate: `month %{x}<br>%{y:.4f}<extra>${SHORT[src]}</extra>`
-    };
-  });
-  plot('chart-elections-compare', traces, baseLayout({
-    title: title(`${TARGETS[target]}: gap from the usual level, around elections`),
+  const g = compareGroup;
+  const src = GROUPS[g][0];
+  const color = CHAMBER_COLOR[src];
+  const s = electionSeries(rows, g, target);
+  // common vertical scale across the four chambers, so amplitudes stay comparable
+  const all = COMPARE_GROUPS.flatMap((k) => electionSeries(rows, k, target).map((r) => r.mean))
+    .filter((v) => Number.isFinite(v));
+  const lo = Math.min(...all);
+  const hi = Math.max(...all);
+  const pad = (hi - lo) * 0.12 || 0.001;
+  const x = s.map((r) => r.k);
+  plot('chart-elections-compare', [{
+    x, y: s.map((r) => r.mean), type: 'scatter', mode: 'lines+markers', connectgaps: false,
+    name: GROUPS[g][1], line: { color, width: 2.6 }, marker: { size: 6 },
+    customdata: s.map((r) => r.n_elections),
+    hovertemplate: 'month %{x}<br>gap %{y:.4f}<br>%{customdata} election(s) measured<extra></extra>'
+  }], baseLayout({
+    title: title(`${GROUPS[g][1]} · ${TARGETS[target]}: gap from the usual level`),
+    showlegend: false,
+    margin: { l: 64, r: 18, t: 48, b: 56 },
     xaxis: {
       title: { text: 'Months relative to the election (0 = election month)' },
       dtick: 2, gridcolor: '#eef1f0', range: [-12.5, 6.5]
     },
-    yaxis: { title: { text: 'Gap (0–1 scale)' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3', tickformat: '.3f' },
+    yaxis: {
+      title: { text: 'Gap (0–1 scale)' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3',
+      tickformat: '.3f', range: [lo - pad, hi + pad]
+    },
     shapes: windowShapes(),
     annotations: [{ x: -2, y: 1, yref: 'paper', yanchor: 'top', text: '3 months before', showarrow: false, font: { size: 10, color: '#60717d' } }]
   }));
+}
+
+function setupElectionTabs() {
+  const tabs = document.querySelectorAll('#elec-tabs [data-group]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', async () => {
+      compareGroup = tab.dataset.group;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      const rows = await load('elections_fenetre');
+      renderElectionCompare(rows, document.getElementById('elec-target').value);
+    });
+  });
 }
 
 async function renderElections() {
@@ -702,6 +726,7 @@ function bind(id, handler) {
 async function init() {
   setupCalendarEvents();
   setupCaseFilters();
+  setupElectionTabs();
   bind('trend-source', renderTrends);
   bind('trend-target', renderTrends);
   bind('trend-gran', renderTrends);

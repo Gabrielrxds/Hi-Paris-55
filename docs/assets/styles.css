@@ -291,3 +291,5 @@ th { white-space: normal; vertical-align: bottom; }
 @media (max-width: 620px) {
   .site-header nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; white-space: nowrap; }
 }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .8rem; }
+.tabs .btn { padding: .5rem .9rem; font-size: .88rem; }
