@@ -20,6 +20,7 @@ From the repository root:
 
 ```bash
 python scripts/export_site_data.py
+python scripts/merge_french_data.py   # adds the National Assembly and the Senate from data_fr/
 ```
 
 The script reads only a whitelist of sheets and writes `docs/data/*.json`. It uses the Python

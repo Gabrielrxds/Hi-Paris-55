@@ -258,3 +258,36 @@ code { background: #eef2f1; border-radius: 4px; padding: .1rem .35rem; font-size
   .dictionary-grid div { grid-template-columns: 1fr; gap: 0; }
   .emotion-groups { grid-template-columns: 1fr; }
 }
+
+/* ---- v2 additions ---- */
+.answer-grid-5 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.answer-grid article:nth-child(5)::before { background: #8a4f9e; }
+.measure h3 { font-size: 1.35rem; margin-bottom: .6rem; }
+.measure p { color: var(--muted); margin-bottom: 0; }
+.scale { display: flex; align-items: center; gap: .7rem; font-size: .78rem; color: var(--muted); margin-bottom: .9rem; }
+.scale i { flex: 1; height: 10px; border-radius: 99px; }
+.measure-tone .scale i { background: linear-gradient(90deg, #1b4f72, #f7f5ef, #0f8b8d); }
+.measure-intensity .scale i { background: linear-gradient(90deg, #dfe8ec, #f2c9a0, #9c2f2f); }
+.measure-note { max-width: 90ch; margin-top: .4rem; }
+.case-z.up { background: #fbe6d6; color: #8a3f12; }
+.case-z.down { background: #dcebf1; color: #1b4f72; }
+.cal-cell.flagged { box-shadow: inset 0 0 0 2px var(--navy); }
+.cal-placeholder { color: var(--muted); display: grid; place-items: center; min-height: 180px; text-align: center; }
+.refs ul { padding-left: 1.2rem; margin: .4rem 0 1.2rem; }
+.refs li { margin-bottom: .45rem; font-size: .92rem; }
+details.dictionary { margin-top: 1.4rem; }
+details.dictionary summary { list-style: none; }
+details.dictionary summary::before { content: "▸ "; }
+details.dictionary[open] summary::before { content: "▾ "; }
+.dictionary-grid { grid-template-columns: 1fr; max-height: none; overflow: visible; }
+.dictionary-grid div { grid-template-columns: minmax(180px, 240px) 1fr; align-items: start; }
+.dictionary-grid code { background: none; padding: 0; white-space: nowrap; }
+.chart-fallback { padding: 1.2rem; }
+.site-header nav { flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 1100px) { .site-header nav a { font-size: .82rem; } }
+th { white-space: normal; vertical-align: bottom; }
+#eda-table th { min-width: 4.5rem; }
+#placebo-table td:first-child { white-space: normal; }
+@media (max-width: 620px) {
+  .site-header nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; white-space: nowrap; }
+}
