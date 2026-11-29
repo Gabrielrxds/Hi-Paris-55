@@ -440,3 +440,73 @@ details.dictionary { border: 1px solid var(--rule); }
 .facts div { justify-content: flex-end; }
 #method > .card, #method .card.method-notes { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: var(--space-6) 0 0; }
 .card.refs { background: none; border: 0; padding: 0; }
+
+/* ===== Colour system (impeccable colorize) =====
+   Neutrals carry the page; colour is reserved for the four chambers (data and identification).
+   Chamber palette validated with the dataviz checker (CVD, lightness, chroma) on the white surface. */
+:root {
+  --c-paper: #f6f6f3;     /* canvas */
+  --c-surface: #ffffff;   /* charts, tables, panels */
+  --c-ink: #1b2128;       /* primary text, actions */
+  --c-ink-2: #4f5a63;     /* secondary text (6.6:1 on paper) */
+  --c-ink-3: #7a848c;     /* tertiary: axis-like details only */
+  --c-rule: #dcdfdd;
+  --c-wash: #ecedea;      /* neutral fill for pills, code, hover */
+  --c-uk: #1a7f5a;  --c-uk-text: #16704f;
+  --c-us: #2c5db3;  --c-us-text: #2c5db3;
+  --c-an: #b0302b;  --c-an-text: #b0302b;
+  --c-se: #d6a21e;  --c-se-text: #8a6512;   /* gold is below 3:1 as text: darker shade for words */
+  /* legacy names remapped onto roles */
+  --ink: var(--c-ink); --muted: var(--c-ink-2); --paper: var(--c-paper); --card: var(--c-surface);
+  --line: var(--c-rule); --rule: var(--c-rule); --navy: var(--c-ink); --navy-2: #2b3440;
+  --teal: var(--c-ink); --teal-dark: var(--c-ink); --blue: var(--c-us); --amber: var(--c-se); --red: var(--c-an);
+}
+body { background: var(--c-paper); color: var(--c-ink); }
+a { color: var(--c-ink); text-decoration-color: #9aa3aa; text-underline-offset: .18em; }
+a:hover { text-decoration-color: currentColor; }
+.question-lead, .section-head p { color: var(--c-ink-2); }
+.subquestions, .caption, figcaption, .facts dt { color: var(--c-ink-2); }
+
+/* Header: paper, not a dark bar */
+.site-header { background: rgba(246, 246, 243, .94); border-bottom: 1px solid var(--c-rule); backdrop-filter: saturate(1.2) blur(6px); }
+.brand { color: var(--c-ink); }
+.brand-mark { color: var(--c-an); flex: none; background: none; width: 32px; height: 18px; border-radius: 0; }
+.site-header nav a { color: var(--c-ink-2); border-bottom-color: transparent; }
+.site-header nav a:hover, .site-header nav a:focus-visible { color: var(--c-ink); border-bottom-color: var(--c-ink); }
+
+/* Actions */
+.btn { background: var(--c-surface); border-color: var(--c-rule); color: var(--c-ink); }
+.btn:hover { border-color: var(--c-ink); color: var(--c-ink); }
+.btn.primary, .btn.active { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+.btn.primary:hover, .btn.active:hover { background: #2b3440; color: #fff; }
+.tabs .btn[data-group="uk"].active { background: var(--c-uk); border-color: var(--c-uk); }
+.tabs .btn[data-group="us_all"].active { background: var(--c-us); border-color: var(--c-us); }
+.tabs .btn[data-group="fr_an"].active { background: var(--c-an); border-color: var(--c-an); }
+.tabs .btn[data-group="fr_se_pres"].active { background: var(--c-se); border-color: var(--c-se); color: var(--c-ink); }
+.controls select { background-color: var(--c-surface); border-color: var(--c-rule); color: var(--c-ink); }
+details summary, details.dictionary summary { color: var(--c-ink); }
+
+/* Neutral fills */
+code { background: var(--c-wash); color: var(--c-ink); }
+.kpi { background: none; border: 0; border-top: 1px solid var(--c-rule); border-radius: 0; padding: .5rem 0 0; }
+.kpi b { color: var(--c-ink); }
+.pill, .pill.ok, .pill.warn, .pill.bad { background: var(--c-wash); color: var(--c-ink); }
+.metric { color: var(--c-ink); }
+.step-n { background: var(--c-ink); }
+.step:not(:last-child)::after { color: var(--c-ink-3); }
+.dictionary-grid code { color: var(--c-ink); background: none; }
+.cal-detail { background: var(--c-surface); }
+
+/* Chamber identification */
+.chamber-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .45em; vertical-align: .02em; }
+.case-z, .case-z.up, .case-z.down { background: var(--c-wash); color: var(--c-ink); }
+.case-z::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .4em; background: var(--c-ink-3); }
+.case-z[data-chamber="uk_commons"]::before { background: var(--c-uk); }
+.case-z[data-chamber="us_congress"]::before { background: var(--c-us); }
+.case-z[data-chamber="assemblee"]::before { background: var(--c-an); }
+.case-z[data-chamber="senat"]::before { background: var(--c-se); }
+.case-z[data-chamber="fr"]::before { background: linear-gradient(90deg, var(--c-an) 50%, var(--c-se) 50%); }
+
+/* Measure scales: valence is diverging (two hues, neutral middle); arousal is sequential (one hue) */
+.measure-valence .scale i { background: linear-gradient(90deg, #4a5d8a, #e4e4e0 50%, #b5813a); }
+.measure-arousal .scale i { background: linear-gradient(90deg, #e4e4e0, #8b939a 55%, #1b2128); }

@@ -16,8 +16,8 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#question" aria-label="Back to the question">
-        <span class="brand-mark" aria-hidden="true">PiP</span>
-        <span>Parliaments <em>in perspective</em></span>
+        <svg class="brand-mark" viewBox="0 0 32 18" width="32" height="18" aria-hidden="true"><path d="M1 10h8l2.5-7 4 14 3.5-11 2.5 4H31" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>The Emotional Pulse of Democracy</span>
       </a>
       <nav aria-label="Main navigation">
         <a href="#question">Question</a>
@@ -224,15 +224,15 @@
         <button type="button" class="btn" data-case-filter="genre / procedure">Routine or procedure</button>
       </div>
       <div class="case-grid" id="case-grid">
-        <article class="case" data-support="text-supported"><span class="case-z up">US · arousal +9.1</span><h3>September 11, 2001</h3><p>Congress’s arousal jumps and its valence falls. The month’s words are those of the attacks.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">US · valence −11.9</span><h3>Clinton impeachment, Dec 1998</h3><p>The lowest valence in the US series; a second dip accompanies Trump’s first impeachment in December 2019.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">UK · valence −16.0</span><h3>August 2011 riots</h3><p>The Commons was recalled from recess on 11 August: a small month with the most negative valence of the British series.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">FR Assembly · valence −10.5</span><h3>Anti-terrorism law, Sept 2017</h3><p>The law replacing the state of emergency produces the most negative month of the Assembly: terrorism, police, freedoms.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z up">FR Assembly · arousal +6.1</span><h3>Yellow vests, Dec 2018</h3><p>Emergency economic measures after the protests: the Assembly’s arousal rises and its valence falls (valence −5.1).</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z up">FR · arousal +4.9 / +5.6</span><h3>Pension reforms, 2010 and 2023</h3><p>Both reforms raising the retirement age make the Assembly and the Senate markedly higher in arousal.</p></article>
-        <article class="case" data-support="text-supported"><span class="case-z down">FR Assembly · valence −5.2</span><h3>COVID-19, spring 2020</h3><p>Masks, lockdown and the health emergency pull the Assembly’s valence down in April and May 2020.</p></article>
-        <article class="case" data-support="genre / procedure"><span class="case-z up">US · arousal +7.1</span><h3>End-of-session farewells</h3><p>Many US peaks are thin months of tributes and departing members — routine, not collective excitement.</p></article>
-        <article class="case" data-support="genre / procedure"><span class="case-z down">FR Senate · arousal −4.4</span><h3>Budget line by line</h3><p>December budget debates, credit by credit, are among the calmest months of the Senate.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z up" data-chamber="us_congress">US · arousal +9.1</span><h3>September 11, 2001</h3><p>Congress’s arousal jumps and its valence falls. The month’s words are those of the attacks.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down" data-chamber="us_congress">US · valence −11.9</span><h3>Clinton impeachment, Dec 1998</h3><p>The lowest valence in the US series; a second dip accompanies Trump’s first impeachment in December 2019.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down" data-chamber="uk_commons">UK · valence −16.0</span><h3>August 2011 riots</h3><p>The Commons was recalled from recess on 11 August: a small month with the most negative valence of the British series.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down" data-chamber="assemblee">FR Assembly · valence −10.5</span><h3>Anti-terrorism law, Sept 2017</h3><p>The law replacing the state of emergency produces the most negative month of the Assembly: terrorism, police, freedoms.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z up" data-chamber="assemblee">FR Assembly · arousal +6.1</span><h3>Yellow vests, Dec 2018</h3><p>Emergency economic measures after the protests: the Assembly’s arousal rises and its valence falls (valence −5.1).</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z up" data-chamber="fr">FR · arousal +4.9 / +5.6</span><h3>Pension reforms, 2010 and 2023</h3><p>Both reforms raising the retirement age make the Assembly and the Senate markedly higher in arousal.</p></article>
+        <article class="case" data-support="text-supported"><span class="case-z down" data-chamber="assemblee">FR Assembly · valence −5.2</span><h3>COVID-19, spring 2020</h3><p>Masks, lockdown and the health emergency pull the Assembly’s valence down in April and May 2020.</p></article>
+        <article class="case" data-support="genre / procedure"><span class="case-z up" data-chamber="us_congress">US · arousal +7.1</span><h3>End-of-session farewells</h3><p>Many US peaks are thin months of tributes and departing members — routine, not collective excitement.</p></article>
+        <article class="case" data-support="genre / procedure"><span class="case-z down" data-chamber="senat">FR Senate · arousal −4.4</span><h3>Budget line by line</h3><p>December budget debates, credit by credit, are among the calmest months of the Senate.</p></article>
       </div>
       <p class="caption" id="anomalies-summary"></p>
     </section>
@@ -289,7 +289,7 @@
         <div><h4 class="sub-title">Which cycles are real?</h4><div id="chart-periodo" class="chart" role="img" aria-label="Strength of 12, 24, 48 and 60-month cycles"></div></div>
       </div>
       <p class="caption">Right: strength of a repeating cycle of 12, 24, 48 or 60 months, compared with shuffled
-        versions of the same series; green when it is unlikely to be chance. Only the yearly cycle survives —
+        versions of the same series; coloured bars are unlikely to be chance, grey bars could be. Only the yearly cycle survives —
         in Congress, the Commons and the Senate — and no electoral cycle does. In Congress, valence is lowest in July
         (appropriations and amendments) and highest in November–December (tributes and farewells): the calendar of
         tasks, not a seasonal mood.</p>

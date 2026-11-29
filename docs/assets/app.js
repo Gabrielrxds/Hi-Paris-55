@@ -8,7 +8,12 @@ const SOURCES = {
   senat: 'Senate (FR)'
 };
 const SHORT = { uk_commons: 'UK', us_congress: 'US', assemblee: 'FR Assembly', senat: 'FR Senate' };
-const CHAMBER_COLOR = { uk_commons: '#2f6f97', us_congress: '#d98a24', assemblee: '#0f8b8d', senat: '#8a4f9e' };
+const INK = '#1b2128';
+const INK2 = '#4f5a63';
+const GRID = '#ecedea';
+const ZERO = '#b9bfc3';
+const QUIET = '#c4c9cc';
+const CHAMBER_COLOR = { uk_commons: '#1a7f5a', us_congress: '#2c5db3', assemblee: '#b0302b', senat: '#d6a21e' };
 const TARGETS = {
   V: 'Valence',
   A: 'Arousal',
@@ -21,6 +26,7 @@ const PARLIAMENTS = {
   'Assemblée nationale': 'National Assembly (FR)',
   'Sénat': 'Senate (FR)'
 };
+const SOURCE_OF = { 'Communes (UK)': 'uk_commons', 'Congrès (US)': 'us_congress', 'Assemblée nationale': 'assemblee', 'Sénat': 'senat' };
 const GROUPS = {
   uk: ['uk_commons', 'House of Commons — 8 general elections'],
   us_pres: ['us_congress', 'Congress — 8 presidential elections'],
@@ -32,10 +38,10 @@ const GROUPS = {
 };
 const COMPARE_GROUPS = ['uk', 'us_all', 'fr_an', 'fr_se_pres'];
 const SUPPORT = {
-  'text-supported': ['Confirmed by the words', '#0f8b8d'],
-  'genre / procedure': ['Routine or procedure', '#d98a24'],
-  presumed: ['Plausible event, not confirmed', '#8a9aa5'],
-  'no event identified': ['No event identified', '#c9d1d3']
+  'text-supported': ['Confirmed by the words', 'chamber', 'circle'],
+  'genre / procedure': ['Routine or procedure', 'chamber', 'circle-open'],
+  presumed: ['Plausible event, not confirmed', '#8b939a', 'circle'],
+  'no event identified': ['No event identified', '#8b939a', 'circle-open']
 };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = [
@@ -96,7 +102,7 @@ function rgba(hex, a) {
 }
 
 function title(text, size = 13) {
-  return { text, x: 0.01, xanchor: 'left', y: 0.98, yanchor: 'top', font: { size, color: '#172733' } };
+  return { text, x: 0.01, xanchor: 'left', y: 0.98, yanchor: 'top', font: { size, color: INK } };
 }
 
 function baseLayout(extra = {}) {
@@ -107,12 +113,12 @@ function baseLayout(extra = {}) {
     font: {
       family: '"Libre Franklin", "Helvetica Neue", Arial, sans-serif',
       size: 13,
-      color: '#55636d'
+      color: INK2
     },
     hovermode: 'closest',
     legend: { orientation: 'h', x: 0, xanchor: 'left', y: 1.02, yanchor: 'bottom', font: { size: 11 } },
-    xaxis: { gridcolor: '#eef1f0', zeroline: false },
-    yaxis: { gridcolor: '#eef1f0', zeroline: false }
+    xaxis: { gridcolor: GRID, zeroline: false },
+    yaxis: { gridcolor: GRID, zeroline: false }
   }, extra);
 }
 
@@ -142,7 +148,7 @@ async function renderData() {
   const [manifest, eda] = await Promise.all([load('manifest'), load('eda')]);
   const tbody = document.querySelector('#eda-table tbody');
   tbody.innerHTML = eda.map((r) => `<tr>
-    <td><strong>${PARLIAMENTS[r['parlement']] || r['parlement']}</strong></td>
+    <td><strong><span class="chamber-dot" style="background:${CHAMBER_COLOR[SOURCE_OF[r['parlement']]] || INK2}"></span>${PARLIAMENTS[r['parlement']] || r['parlement']}</strong></td>
     <td>${r['années']}</td>
     <td class="num">${fmtInt(r['discours (avec doublons)'])}</td>
     <td class="num">${fmt(r['part de doublons (%)'], 1)}%</td>
@@ -178,7 +184,7 @@ function windowShapes() {
     fillcolor: 'rgba(96,113,125,.08)', line: { width: 0 }, layer: 'below'
   }, {
     type: 'line', xref: 'x', x0: 0, x1: 0, yref: 'paper', y0: 0, y1: 1,
-    line: { color: '#9aa7ae', width: 1, dash: 'dot' }
+    line: { color: ZERO, width: 1, dash: 'dot' }
   }];
 }
 
@@ -207,14 +213,14 @@ function renderElectionCompare(rows, target) {
     margin: { l: 64, r: 18, t: 48, b: 56 },
     xaxis: {
       title: { text: 'Months relative to the election (0 = election month)' },
-      dtick: 2, gridcolor: '#eef1f0', range: [-12.5, 6.5]
+      dtick: 2, gridcolor: GRID, range: [-12.5, 6.5]
     },
     yaxis: {
-      title: { text: 'Gap (0–1 scale)' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3',
+      title: { text: 'Gap (0–1 scale)' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO,
       tickformat: '.3f', range: [lo - pad, hi + pad]
     },
     shapes: windowShapes(),
-    annotations: [{ x: -2, y: 1, yref: 'paper', yanchor: 'top', text: '3 months before', showarrow: false, font: { size: 10, color: '#60717d' } }]
+    annotations: [{ x: -2, y: 1, yref: 'paper', yanchor: 'top', text: '3 months before', showarrow: false, font: { size: 11, color: INK2 } }]
   }));
 }
 
@@ -259,8 +265,8 @@ async function renderElections() {
   ], baseLayout({
     title: title(`${GROUPS[group][1]} · ${TARGETS[target]} (band: 95% range)`),
     showlegend: false,
-    xaxis: { title: { text: 'Months relative to the election (0 = election month)' }, dtick: 2, gridcolor: '#eef1f0', range: [-12.5, 6.5] },
-    yaxis: { title: { text: 'Gap (0–1 scale)' }, gridcolor: '#eef1f0', tickformat: '.3f', zeroline: true, zerolinecolor: '#c9d1d3' },
+    xaxis: { title: { text: 'Months relative to the election (0 = election month)' }, dtick: 2, gridcolor: GRID, range: [-12.5, 6.5] },
+    yaxis: { title: { text: 'Gap (0–1 scale)' }, gridcolor: GRID, tickformat: '.3f', zeroline: true, zerolinecolor: ZERO },
     shapes: windowShapes()
   }));
 
@@ -297,7 +303,7 @@ async function renderElections() {
         type: 'data', symmetric: false,
         array: values.map((v, j) => Math.max(...v) - means[j]),
         arrayminus: values.map((v, j) => means[j] - Math.min(...v)),
-        visible: true, color: '#60717d', thickness: 1, width: 3
+        visible: true, color: INK2, thickness: 1, width: 3
       },
       marker: { color: CHAMBER_COLOR[src] },
       hovertemplate: '%{y:.0f} speeches on average<extra>%{fullData.name}</extra>'
@@ -307,8 +313,8 @@ async function renderElections() {
     title: title('Speeches sampled around elections (whiskers: lowest–highest)', 12),
     margin: { l: 52, r: 8, t: 70, b: 70 },
     barmode: 'group',
-    xaxis: { type: 'category', gridcolor: '#eef1f0', tickangle: 0 },
-    yaxis: { title: { text: 'Speeches' }, gridcolor: '#eef1f0', rangemode: 'tozero' }
+    xaxis: { type: 'category', gridcolor: GRID, tickangle: 0 },
+    yaxis: { title: { text: 'Speeches' }, gridcolor: GRID, rangemode: 'tozero' }
   }));
 }
 
@@ -327,8 +333,9 @@ async function renderEvents() {
     `${SOURCES[source]}: ${eventRows.length} unusual months in ${TARGETS[target].toLowerCase()} ` +
     `(${all.length} in total for this chamber)`;
 
-  const traces = Object.entries(SUPPORT).map(([key, [label, color]]) => {
+  const traces = Object.entries(SUPPORT).map(([key, [label, color, symbol]]) => {
     const subset = eventRows.filter((r) => r.support === key);
+    const c = color === 'chamber' ? CHAMBER_COLOR[source] : color;
     return {
       type: 'scatter',
       mode: 'markers',
@@ -336,18 +343,18 @@ async function renderEvents() {
       x: subset.map((r) => `${r.month}-15`),
       y: subset.map((r) => r.z),
       customdata: subset.map((r) => r.month),
-      marker: { color, size: 11, opacity: 0.92, line: { color: '#fff', width: 1 } },
+      marker: { color: c, symbol, size: 11, opacity: 0.95, line: { color: symbol === 'circle-open' ? c : '#fff', width: symbol === 'circle-open' ? 2 : 1.5 } },
       text: subset.map((r) => r.proposed_event || 'No event identified'),
       hovertemplate: '<b>%{x|%B %Y}</b><br>%{y:+.1f} typical deviations<br>%{text}<extra></extra>'
     };
   });
   plot('chart-anomalies', traces, baseLayout({
     margin: { l: 64, r: 18, t: 40, b: 56 },
-    xaxis: { title: { text: 'Year' }, type: 'date', gridcolor: '#eef1f0' },
-    yaxis: { title: { text: 'Typical deviations from usual' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#9aa7ae' },
+    xaxis: { title: { text: 'Year' }, type: 'date', gridcolor: GRID },
+    yaxis: { title: { text: 'Typical deviations from usual' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO },
     shapes: [3, -3].map((z) => ({
       type: 'line', xref: 'paper', x0: 0, x1: 1, y0: z, y1: z,
-      line: { color: '#c9d1d3', width: 1, dash: 'dot' }
+      line: { color: ZERO, width: 1, dash: 'dot' }
     }))
   }));
 
@@ -367,7 +374,8 @@ function showEventDetail(month) {
   const r = eventRows.find((x) => x.month === month);
   if (!r) return;
   const [year, m] = month.split('-').map(Number);
-  const [label, color] = SUPPORT[r.support] || [r.support, '#c9d1d3'];
+  const [label, color0] = SUPPORT[r.support] || [r.support, '#8b939a'];
+  const color = color0 === 'chamber' ? CHAMBER_COLOR[document.getElementById('cal-source').value] : color0;
   const source = document.getElementById('cal-source').value;
   document.getElementById('cal-detail').innerHTML = `
     <h4>${MONTHS_LONG[m - 1]} ${year}</h4>
@@ -439,15 +447,15 @@ async function renderTrends() {
     traces.push({
       x: [x[0], x[x.length - 1]],
       y: [x[0], x[x.length - 1]].map((t) => ymid + slope * (t - mid)),
-      type: 'scatter', mode: 'lines', line: { color: '#172733', width: 1.6, dash: 'dash' },
+      type: 'scatter', mode: 'lines', line: { color: INK, width: 1.5, dash: 'dash' },
       name: 'Average change', hoverinfo: 'skip'
     });
   }
 
   plot('chart-trend', traces, baseLayout({
     title: title(`${SOURCES[source]} — ${TARGETS[target]}, by ${gran === 'month' ? 'month' : 'semester'} (band: 95% range)`),
-    xaxis: { title: { text: 'Year' }, gridcolor: '#eef1f0' },
-    yaxis: { title: { text: `${TARGETS[target]} (0–1)` }, gridcolor: '#eef1f0', tickformat: '.3f' }
+    xaxis: { title: { text: 'Year' }, gridcolor: GRID },
+    yaxis: { title: { text: `${TARGETS[target]} (0–1)` }, gridcolor: GRID, tickformat: '.3f' }
   }));
 
   const kpis = document.getElementById('trend-kpis');
@@ -468,7 +476,7 @@ async function renderTrends() {
       y: targets.map((t) => (get(t) ? get(t).slope_per_decade * 1000 : null)),
       error_y: {
         type: 'data', array: targets.map((t) => (get(t) ? 1.96 * get(t).slope_se_hac * 1000 : 0)),
-        visible: true, color: '#172733', thickness: 1.1, width: 3
+        visible: true, color: INK, thickness: 1.1, width: 3
       },
       marker: { color: CHAMBER_COLOR[src] },
       hovertemplate: '%{y:+.1f}‰ per decade<extra>%{fullData.name}</extra>'
@@ -477,7 +485,7 @@ async function renderTrends() {
   plot('chart-slopes', slopeTraces, baseLayout({
     title: title('Change per decade (thousandths of the 0–1 scale)'),
     barmode: 'group',
-    yaxis: { title: { text: '‰ per decade' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#9aa7ae' }
+    yaxis: { title: { text: '‰ per decade' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO }
   }));
 }
 
@@ -501,8 +509,8 @@ async function renderSeason() {
   ], baseLayout({
     title: title(`${SHORT[source]} — ${TARGETS[target]}: gap from trend by month`),
     showlegend: false,
-    xaxis: { type: 'category', gridcolor: '#eef1f0' },
-    yaxis: { title: { text: 'Gap (0–1 scale)' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3', tickformat: '.3f' }
+    xaxis: { type: 'category', gridcolor: GRID },
+    yaxis: { title: { text: 'Gap (0–1 scale)' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO, tickformat: '.3f' }
   }));
 
   const expected = ['12 mois', '24 mois', '48 mois', '60 mois'];
@@ -513,15 +521,15 @@ async function renderSeason() {
     type: 'bar',
     x: labels,
     y: expected.map((l) => (find(l) ? find(l)['puissance LS'] : null)),
-    marker: { color: expected.map((l) => (find(l) && Number(find(l)['p (null adapté)']) < 0.05 ? '#0f8b8d' : '#cbd3d6')) },
+    marker: { color: expected.map((l) => (find(l) && Number(find(l)['p (null adapté)']) < 0.05 ? CHAMBER_COLOR[source] : QUIET)) },
     text: expected.map((l) => (find(l) ? `chance ${fmtChance(find(l)['p (null adapté)'])}` : '')),
     textposition: 'outside',
     cliponaxis: false,
     hovertemplate: '%{x} cycle<br>strength %{y:.3f}<br>%{text}<extra></extra>'
   }], baseLayout({
-    title: title(`${SHORT[source]} — strength of repeating cycles (green: unlikely to be chance)`),
+    title: title(`${SHORT[source]} — strength of repeating cycles (coloured: unlikely to be chance)`),
     showlegend: false,
-    yaxis: { title: { text: 'Cycle strength' }, gridcolor: '#eef1f0', rangemode: 'tozero' }
+    yaxis: { title: { text: 'Cycle strength' }, gridcolor: GRID, rangemode: 'tozero' }
   }));
 }
 
@@ -536,17 +544,18 @@ async function renderNrc() {
     {
       type: 'bar', name: 'as measured', x: labels,
       y: keys.map(([s, c]) => find(s, c)?.['Spearman NRC / modèle']),
-      marker: { color: '#0f8b8d' }, hovertemplate: '%{y:.2f}<extra>as measured</extra>'
+      marker: { color: keys.map(([src]) => CHAMBER_COLOR[src]) }, hovertemplate: '%{y:.2f}<extra>as measured</extra>'
     },
     {
       type: 'bar', name: 'adjusted for length and punctuation', x: labels,
       y: keys.map(([s, c]) => find(s, c)?.['Spearman NRC / modèle résidu']),
-      marker: { color: '#d98a24' }, hovertemplate: '%{y:.2f}<extra>adjusted</extra>'
+      marker: { color: keys.map(([src]) => CHAMBER_COLOR[src]), opacity: 0.45 }, hovertemplate: '%{y:.2f}<extra>adjusted</extra>'
     }
   ], baseLayout({
-    title: title('Rank agreement (0 = none, 1 = perfect)'),
+    title: title('Rank agreement, 0 = none, 1 = perfect · solid: as measured, light: adjusted for length and punctuation'),
+    showlegend: false,
     barmode: 'group',
-    yaxis: { title: { text: 'Agreement' }, range: [0, 1], gridcolor: '#eef1f0' }
+    yaxis: { title: { text: 'Agreement' }, range: [0, 1], gridcolor: GRID }
   }));
 
   plot('chart-nrc-scatter', ['uk_commons', 'us_congress'].map((src) => {
@@ -560,11 +569,11 @@ async function renderNrc() {
     };
   }).concat([{
     type: 'scatter', mode: 'lines', name: 'perfect agreement', x: [-0.5, 0.5], y: [-0.5, 0.5],
-    line: { color: '#c9d1d3', dash: 'dash', width: 1 }, hoverinfo: 'skip'
+    line: { color: ZERO, dash: 'dash', width: 1 }, hoverinfo: 'skip'
   }]), baseLayout({
     title: title('Each dot = one semester (standardised averages)'),
-    xaxis: { title: { text: 'Word list' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3' },
-    yaxis: { title: { text: 'Our model' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3', scaleanchor: 'x' }
+    xaxis: { title: { text: 'Word list' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO },
+    yaxis: { title: { text: 'Our model' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO, scaleanchor: 'x' }
   }));
 
   await renderContrib();
@@ -582,19 +591,19 @@ async function renderContrib() {
     orientation: 'h',
     y: sorted.map((r) => r.term),
     x: sorted.map((r) => r[key] * 1000),
-    marker: { color: sorted.map((r) => (Number(r.protocole) ? '#d98a24' : '#0f8b8d')) },
+    marker: { color: sorted.map((r) => (Number(r.protocole) ? INK : '#a3abb1')) },
     text: sorted.map((r) => fmtSigned(r[key] * 1000, 2)),
     textposition: 'outside',
     cliponaxis: false,
     hovertemplate: '%{y}<br>%{x:+.2f}‰<extra></extra>'
   }], baseLayout({
     title: title(diff
-      ? 'Words behind the UK − US gap in word-list valence (orange = courtesy formula)'
-      : 'The 12 words that weigh most in word-list valence (orange = courtesy formula)'),
+      ? 'Words behind the UK − US gap in word-list valence (dark = courtesy formula)'
+      : 'The 12 words that weigh most in word-list valence (dark = courtesy formula)'),
     showlegend: false,
     margin: { l: 120, r: 60, t: 60, b: 52 },
-    xaxis: { title: { text: 'Contribution (thousandths)' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#9aa7ae' },
-    yaxis: { gridcolor: '#eef1f0', automargin: true }
+    xaxis: { title: { text: 'Contribution (thousandths)' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO },
+    yaxis: { gridcolor: GRID, automargin: true }
   }));
 }
 

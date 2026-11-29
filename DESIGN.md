@@ -17,3 +17,12 @@ Site: "The Emotional Pulse of Democracy" (docs/, GitHub Pages). Mode: Read. Buil
 - Text groups (definitions, findings, takeaways, method notes, use case) are unboxed, separated by a top hairline and spacing. No one-sided accent bars.
 - Key figures as a quiet row of serif numbers with captions, not stat cards.
 - Mobile: the navigation scrolls horizontally inside the header; controls and buttons have 44 px targets.
+
+## Colour
+- Neutrals carry the page: paper `#f6f6f3`, surface `#ffffff`, ink `#1b2128`, secondary ink `#4f5a63`, rule `#dcdfdd`, wash `#ecedea`.
+- Actions (buttons, links, focus, active tabs) are ink; no decorative accent colour.
+- Colour is reserved for the four chambers, in text identification (dots) and in every chart:
+  Commons `#1a7f5a` · Congress `#2c5db3` · Assemblée `#b0302b` · Sénat `#d6a21e` (text shade `#8a6512`).
+  Validated with the dataviz checker on white: lightness band, chroma floor, normal-vision separation pass; worst colour-blind pair (Assemblée/Commons, deutan ΔE 6.5) is backed by labels and legends, never colour alone.
+- Unusual months: filled marker = confirmed by the words, open marker = routine or procedure, grey = unconfirmed.
+- Measure scales: valence diverging (slate ↔ ochre, neutral middle), arousal sequential (light grey → ink).
