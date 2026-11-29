@@ -102,6 +102,7 @@ function rgba(hex, a) {
 }
 
 function title(text, size = 13) {
+  if (window.innerWidth < 640) return { text: '' };
   return { text, x: 0.01, xanchor: 'left', y: 0.98, yanchor: 'top', font: { size, color: INK } };
 }
 
@@ -125,6 +126,7 @@ function baseLayout(extra = {}) {
 function plot(id, traces, layout) {
   const el = document.getElementById(id);
   if (!el) return;
+  if (window.innerWidth < 640 && layout.margin) layout.margin = Object.assign({}, layout.margin, { t: Math.min(layout.margin.t || 40, 40), l: Math.min(layout.margin.l || 56, 52) });
   if (typeof Plotly === 'undefined') {
     el.innerHTML = '<p class="caption chart-fallback">The chart library could not be loaded (an Internet connection is needed).</p>';
     return;
@@ -283,12 +285,13 @@ async function renderElections() {
         <td class="num"><span class="pill ${cls}">${fmtChance(p)}</span></td></tr>`;
     }).join('');
 
+  const narrow = window.innerWidth < 640;
   const positions = [
-    ['discours mois -2', '2 months before'],
-    ['discours mois -1', '1 month before'],
-    ['discours mois +0', 'election month'],
-    ['discours mois +1', '1 month after'],
-    ['discours mois +2', '2 months after']
+    ['discours mois -2', narrow ? '−2' : '2 months before'],
+    ['discours mois -1', narrow ? '−1' : '1 month before'],
+    ['discours mois +0', narrow ? 'vote' : 'election month'],
+    ['discours mois +1', narrow ? '+1' : '1 month after'],
+    ['discours mois +2', narrow ? '+2' : '2 months after']
   ];
   const series = Object.keys(SOURCES).map((src) => {
     const subset = gaps.filter((r) => r.source === src);
@@ -485,6 +488,7 @@ async function renderTrends() {
   plot('chart-slopes', slopeTraces, baseLayout({
     title: title('Change per decade (thousandths of the 0–1 scale)'),
     barmode: 'group',
+    xaxis: { automargin: true, tickangle: 0, gridcolor: GRID },
     yaxis: { title: { text: '‰ per decade' }, gridcolor: GRID, zeroline: true, zerolinecolor: ZERO }
   }));
 }
@@ -627,14 +631,24 @@ async function init() {
   bind('seas-target', renderSeason);
   bind('nrc-source', renderContrib);
 
-  const tasks = [renderData, renderElections, renderEvents, renderAnomalySummary, renderTrends, renderSeason, renderNrc];
-  for (const task of tasks) {
-    try {
-      await task();
-    } catch (error) {
-      console.error('Rendering error:', error);
-    }
-  }
+  // Draw each section when it comes near the viewport, so the page opens fast.
+  const tasks = [
+    ['chambers', renderData], ['references', renderData], ['elections', renderElections], ['events', renderEvents],
+    ['events', renderAnomalySummary], ['trends', renderTrends], ['trends', renderSeason], ['words', renderNrc]
+  ];
+  const run = (task) => task().catch((error) => console.error('Rendering error:', error));
+  if (!('IntersectionObserver' in window)) { tasks.forEach(([, t]) => run(t)); return; }
+  const pending = new Map();
+  tasks.forEach(([id, t]) => { if (!pending.has(id)) pending.set(id, []); pending.get(id).push(t); });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      (pending.get(entry.target.id) || []).forEach(run);
+      pending.delete(entry.target.id);
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '600px 0px' });
+  pending.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 }
 
 document.addEventListener('DOMContentLoaded', () => { init().catch(console.error); });

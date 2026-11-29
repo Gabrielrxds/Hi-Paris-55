@@ -26,3 +26,10 @@ Site: "The Emotional Pulse of Democracy" (docs/, GitHub Pages). Mode: Read. Buil
   Validated with the dataviz checker on white: lightness band, chroma floor, normal-vision separation pass; worst colour-blind pair (Assemblée/Commons, deutan ΔE 6.5) is backed by labels and legends, never colour alone.
 - Unusual months: filled marker = confirmed by the words, open marker = routine or procedure, grey = unconfirmed.
 - Measure scales: valence diverging (slate ↔ ochre, neutral middle), arousal sequential (light grey → ink).
+
+## Finish
+- Focus: 2 px ink outline, 3 px offset, on every link, button, select and tab.
+- Text selection, scrollbars and caret use the palette.
+- `prefers-reduced-motion`: smooth scrolling and transitions off.
+- Charts and their data load when their section comes within 600 px of the viewport; nothing is fetched at page open.
+- Below 640 px, in-chart titles are dropped (the page headings and captions carry them) and axis labels are shortened.

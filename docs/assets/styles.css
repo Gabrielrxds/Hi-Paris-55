@@ -510,3 +510,17 @@ code { background: var(--c-wash); color: var(--c-ink); }
 /* Measure scales: valence is diverging (two hues, neutral middle); arousal is sequential (one hue) */
 .measure-valence .scale i { background: linear-gradient(90deg, #4a5d8a, #e4e4e0 50%, #b5813a); }
 .measure-arousal .scale i { background: linear-gradient(90deg, #e4e4e0, #8b939a 55%, #1b2128); }
+
+/* ===== Finish (impeccable polish) ===== */
+:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; border-radius: 3px; }
+.site-header nav a:focus-visible { outline-offset: 2px; }
+.cal-cell:focus-visible, .btn:focus-visible, select:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+::selection { background: #d7dde3; color: var(--c-ink); }
+html { scrollbar-color: #b9bfc3 transparent; caret-color: var(--c-ink); }
+.table-scroll { scrollbar-width: thin; }
+details.dictionary summary { min-height: 44px; display: flex; align-items: center; }
+.skip:focus { background: var(--c-ink); color: #fff; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
