@@ -312,195 +312,76 @@ async function renderElections() {
   }));
 }
 
-/* ---------- 3. Interactive calendar ---------- */
+/* ---------- 3. Unusual months ---------- */
 
-const SCALE = [
-  [-6, [27, 79, 114]], [-3, [91, 155, 180]], [-1, [188, 215, 222]],
-  [0, [247, 245, 239]], [1, [242, 201, 160]], [3, [223, 138, 90]], [6, [156, 47, 47]]
-];
+let eventRows = [];
 
-function colorFor(z) {
-  const v = Math.max(-6, Math.min(6, Number(z) || 0));
-  for (let i = 0; i < SCALE.length - 1; i++) {
-    const [a, ca] = SCALE[i];
-    const [b, cb] = SCALE[i + 1];
-    if (v <= b) {
-      const k = (v - a) / (b - a);
-      const rgb = ca.map((c, j) => Math.round(c + k * (cb[j] - c)));
-      return `rgb(${rgb.join(',')})`;
-    }
-  }
-  return 'rgb(156,47,47)';
-}
-
-function tooltipShow(event, html) {
-  const tip = document.getElementById('tooltip');
-  tip.innerHTML = html;
-  tip.hidden = false;
-  tooltipMove(event);
-}
-
-function tooltipMove(event) {
-  const tip = document.getElementById('tooltip');
-  if (tip.hidden) return;
-  const x = Math.min(event.clientX + 14, window.innerWidth - tip.offsetWidth - 10);
-  const y = Math.max(8, Math.min(event.clientY + 14, window.innerHeight - tip.offsetHeight - 10));
-  tip.style.left = `${x}px`;
-  tip.style.top = `${y}px`;
-}
-
-function tooltipHide() {
-  document.getElementById('tooltip').hidden = true;
-}
-
-let calendarData = [];
-let calendarAnomalies = [];
-
-function unusualLabel(z) {
-  const v = Number(z);
-  const a = Math.abs(v);
-  const word = a > 3 ? 'unusual' : a > 2 ? 'notable' : 'ordinary';
-  return `${fmtSigned(v, 1)} typical deviations · ${word}`;
-}
-
-async function renderCalendar() {
-  const [stl, anomalies] = await Promise.all([load('stl_mensuel'), load('anomalies')]);
+async function renderEvents() {
+  const anomalies = await load('anomalies');
   const source = document.getElementById('cal-source').value;
   const target = document.getElementById('cal-target').value;
-  const mode = document.getElementById('cal-mode').value;
-  const container = document.getElementById('calendar');
-  const baseTarget = target.replace('res', '');
+  const all = anomalies.filter((r) => r.source === source);
+  eventRows = all.filter((r) => r.cible === target);
 
-  const allMonths = stl.filter((r) => r.source === source && r.cible === target);
-  calendarAnomalies = anomalies.filter((r) => r.source === source);
-  const flagged = new Set(calendarAnomalies.filter((r) => r.cible === baseTarget).map((r) => r.month));
-  calendarData = mode === 'stl' ? allMonths : allMonths.filter((r) => flagged.has(r.mois));
+  document.getElementById('anomalies-title').textContent =
+    `${SOURCES[source]}: ${eventRows.length} unusual months in ${TARGETS[target].toLowerCase()} ` +
+    `(${all.length} in total for this chamber)`;
 
-  const byMonth = new Map(calendarData.map((r) => [r.mois, r]));
-  const years = allMonths.map((r) => Number(r.mois.slice(0, 4)));
-  const minYear = years.length ? Math.min(...years) : 1988;
-  const maxYear = years.length ? Math.max(...years) : 2024;
-
-  let html = '<div class="cal-head"></div>' + MONTHS.map((m) => `<div class="cal-head">${m}</div>`).join('');
-  for (let year = minYear; year <= maxYear; year++) {
-    html += `<div class="cal-year">${year}</div>`;
-    for (let month = 1; month <= 12; month++) {
-      const key = `${year}-${String(month).padStart(2, '0')}`;
-      const record = byMonth.get(key);
-      if (!record) {
-        html += '<span class="cal-cell cal-empty" aria-hidden="true"></span>';
-      } else if (!isValid(record)) {
-        html += `<span class="cal-cell cal-missing" title="${MONTHS_LONG[month - 1]} ${year}: not sitting"></span>`;
-      } else {
-        const ring = flagged.has(key) ? ' flagged' : '';
-        html += `<button type="button" class="cal-cell${ring}" aria-label="${MONTHS_LONG[month - 1]} ${year}: ${unusualLabel(record.z_robuste)}" data-key="${key}" style="background:${colorFor(record.z_robuste)}"></button>`;
-      }
-    }
-  }
-  container.innerHTML = html;
-
-  document.getElementById('cal-title').textContent = `${SOURCES[source]} — ${TARGETS[target]}`;
-  document.getElementById('cal-subtitle').textContent = mode === 'stl'
-    ? `${calendarData.filter(isValid).length} months measured; outlined squares are the unusual months we examined. Click a month for details.`
-    : `${calendarData.length} unusual months. Click a month for details.`;
-  document.getElementById('cal-detail').innerHTML =
-    '<div class="cal-placeholder"><p>Select a month to see how unusual it was and the event behind it.</p></div>';
-
-  renderAnomaliesChart();
-}
-
-function showCalendarDetail(key) {
-  const record = calendarData.find((r) => r.mois === key);
-  const detail = document.getElementById('cal-detail');
-  if (!record) return;
-  const [year, month] = key.split('-').map(Number);
-  const target = document.getElementById('cal-target').value;
-  const baseTarget = target.replace('res', '');
-  const anomaly = calendarAnomalies.find((r) => r.month === key && r.cible === baseTarget);
-  let extra;
-  if (anomaly) {
-    const [label, color] = SUPPORT[anomaly.support] || [anomaly.support, '#c9d1d3'];
-    extra = `<hr><h4>${anomaly.proposed_event || 'No event identified'}</h4>
-      <p><span class="pill" style="background:${rgba(color, 0.16)};color:#172733">${label}</span></p>
-      <p class="caption">${anomaly.composition_note === 'no'
-        ? 'Not explained by speech length or punctuation.'
-        : 'Largely explained by speech length or punctuation in that month.'}</p>`;
-  } else {
-    extra = '<hr><p class="caption">Not among the unusual months (beyond three typical deviations) for this measure.</p>';
-  }
-  detail.innerHTML = `
-    <h4>${MONTHS_LONG[month - 1]} ${year}</h4>
-    <p class="caption">${TARGETS[target]} · ${SOURCES[document.getElementById('cal-source').value]}</p>
-    <dl>
-      <dt>How unusual</dt><dd>${fmtSigned(record.z_robuste, 1)} typical deviations</dd>
-      <dt>Month average</dt><dd>${fmt(record.obs, 4)}</dd>
-      <dt>Speeches</dt><dd>${fmtInt(record.n_discours)}</dd>
-    </dl>${extra}`;
-  document.querySelectorAll('.cal-cell.selected').forEach((el) => el.classList.remove('selected'));
-  const cell = document.querySelector(`.cal-cell[data-key="${key}"]`);
-  if (cell) cell.classList.add('selected');
-}
-
-function setupCalendarEvents() {
-  const container = document.getElementById('calendar');
-  container.addEventListener('mousemove', tooltipMove);
-  container.addEventListener('mouseover', (event) => {
-    const cell = event.target.closest('.cal-cell[data-key]');
-    if (!cell) return;
-    const record = calendarData.find((r) => r.mois === cell.dataset.key);
-    if (!record) return;
-    const [year, month] = cell.dataset.key.split('-').map(Number);
-    tooltipShow(event, `<b>${MONTHS_LONG[month - 1]} ${year}</b><br>${unusualLabel(record.z_robuste)}<br>${fmtInt(record.n_discours)} speeches`);
-  });
-  container.addEventListener('mouseout', (event) => {
-    if (event.target.closest('.cal-cell')) tooltipHide();
-  });
-  container.addEventListener('focusin', (event) => {
-    const cell = event.target.closest('.cal-cell[data-key]');
-    if (!cell) return;
-    const record = calendarData.find((r) => r.mois === cell.dataset.key);
-    if (!record) return;
-    const rect = cell.getBoundingClientRect();
-    tooltipShow({ clientX: rect.left + rect.width / 2, clientY: rect.bottom }, `<b>${cell.dataset.key}</b><br>${unusualLabel(record.z_robuste)}`);
-  });
-  container.addEventListener('focusout', tooltipHide);
-  container.addEventListener('click', (event) => {
-    const cell = event.target.closest('.cal-cell[data-key]');
-    if (cell) showCalendarDetail(cell.dataset.key);
-  });
-}
-
-async function renderAnomaliesChart() {
-  const source = document.getElementById('cal-source').value;
-  const rows = calendarAnomalies;
   const traces = Object.entries(SUPPORT).map(([key, [label, color]]) => {
-    const subset = rows.filter((r) => r.support === key);
+    const subset = eventRows.filter((r) => r.support === key);
     return {
       type: 'scatter',
       mode: 'markers',
       name: `${label} (${subset.length})`,
       x: subset.map((r) => `${r.month}-15`),
       y: subset.map((r) => r.z),
-      marker: {
-        color, size: 9, opacity: 0.9,
-        symbol: subset.map((r) => (r.cible === 'A' ? 'diamond' : 'circle')),
-        line: { color: '#fff', width: 0.8 }
-      },
-      text: subset.map((r) => `${TARGETS[r.cible]} · ${r.proposed_event || 'no event identified'}`),
+      customdata: subset.map((r) => r.month),
+      marker: { color, size: 11, opacity: 0.92, line: { color: '#fff', width: 1 } },
+      text: subset.map((r) => r.proposed_event || 'No event identified'),
       hovertemplate: '<b>%{x|%B %Y}</b><br>%{y:+.1f} typical deviations<br>%{text}<extra></extra>'
     };
   });
-  document.getElementById('anomalies-title').textContent =
-    `${SOURCES[source]}: the ${rows.length} unusual months over time`;
   plot('chart-anomalies', traces, baseLayout({
-    title: title('Circles = valence, diamonds = arousal · above the line = higher than usual, below = lower'),
+    margin: { l: 64, r: 18, t: 40, b: 56 },
     xaxis: { title: { text: 'Year' }, type: 'date', gridcolor: '#eef1f0' },
-    yaxis: { title: { text: 'Typical deviations from usual' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#c9d1d3' },
+    yaxis: { title: { text: 'Typical deviations from usual' }, gridcolor: '#eef1f0', zeroline: true, zerolinecolor: '#9aa7ae' },
     shapes: [3, -3].map((z) => ({
       type: 'line', xref: 'paper', x0: 0, x1: 1, y0: z, y1: z,
       line: { color: '#c9d1d3', width: 1, dash: 'dot' }
     }))
   }));
+
+  document.getElementById('cal-detail').innerHTML =
+    '<div class="cal-placeholder"><p>Click a dot to see the month, how unusual it was and the event behind it.</p></div>';
+  const el = document.getElementById('chart-anomalies');
+  if (el && el.on && !el.dataset.bound) {
+    el.on('plotly_click', (ev) => {
+      const p = ev.points && ev.points[0];
+      if (p) showEventDetail(p.customdata);
+    });
+    el.dataset.bound = '1';
+  }
+}
+
+function showEventDetail(month) {
+  const r = eventRows.find((x) => x.month === month);
+  if (!r) return;
+  const [year, m] = month.split('-').map(Number);
+  const [label, color] = SUPPORT[r.support] || [r.support, '#c9d1d3'];
+  const source = document.getElementById('cal-source').value;
+  document.getElementById('cal-detail').innerHTML = `
+    <h4>${MONTHS_LONG[m - 1]} ${year}</h4>
+    <p class="caption">${TARGETS[r.cible]} · ${SOURCES[source]}</p>
+    <dl>
+      <dt>How unusual</dt><dd>${fmtSigned(r.z, 1)} typical deviations (${r.z > 0 ? 'higher' : 'lower'} than usual)</dd>
+      <dt>Month average</dt><dd>${fmt(r.moyenne_mois, 4)}</dd>
+      <dt>Speeches</dt><dd>${fmtInt(r.n_discours)}</dd>
+    </dl>
+    <hr><h4>${r.proposed_event || 'No event identified'}</h4>
+    <p><span class="pill" style="background:${rgba(color, 0.18)};color:#172733">${label}</span></p>
+    <p class="caption">${r.composition_note === 'no'
+      ? 'Not explained by speech length or punctuation.'
+      : 'Largely explained by speech length or punctuation in that month.'}</p>`;
 }
 
 async function renderAnomalySummary() {
@@ -724,22 +605,20 @@ function bind(id, handler) {
 }
 
 async function init() {
-  setupCalendarEvents();
   setupCaseFilters();
   setupElectionTabs();
   bind('trend-source', renderTrends);
   bind('trend-target', renderTrends);
   bind('trend-gran', renderTrends);
-  bind('cal-source', renderCalendar);
-  bind('cal-target', renderCalendar);
-  bind('cal-mode', renderCalendar);
+  bind('cal-source', renderEvents);
+  bind('cal-target', renderEvents);
   bind('elec-group', renderElections);
   bind('elec-target', renderElections);
   bind('seas-source', renderSeason);
   bind('seas-target', renderSeason);
   bind('nrc-source', renderContrib);
 
-  const tasks = [renderData, renderElections, renderCalendar, renderAnomalySummary, renderTrends, renderSeason, renderNrc];
+  const tasks = [renderData, renderElections, renderEvents, renderAnomalySummary, renderTrends, renderSeason, renderNrc];
   for (const task of tasks) {
     try {
       await task();

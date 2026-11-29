@@ -49,7 +49,7 @@
         </ol>
         <div class="hero-actions">
           <a class="btn primary" href="#answer">Read the short answer</a>
-          <a class="btn" href="#events">Explore the event calendar</a>
+          <a class="btn" href="#events">Explore the unusual months</a>
         </div>
       </div>
       <div class="stats" aria-label="Key figures">
@@ -196,9 +196,9 @@
       <div class="section-head">
         <p class="eyebrow">03 — Major events</p>
         <h2>What happens when a shock hits?</h2>
-        <p>Each square is a month, coloured by how unusual it is compared with the chamber’s normal level for that
-          time of year (in typical deviations). We examined every month that went beyond three typical deviations:
-          first the words that set it apart, then — only if the words agree — the historical event.</p>
+        <p>For each chamber we flag the months that stand far from the usual level for that time of year (beyond three
+          typical deviations). We examined every one of them: first the words that set the month apart, then — only if
+          the words agree — the historical event.</p>
       </div>
       <div class="controls">
         <label>Chamber <select id="cal-source">
@@ -207,31 +207,20 @@
           <option value="assemblee">National Assembly (FR)</option>
           <option value="senat">Senate (FR)</option>
         </select></label>
-        <label>Measure <select id="cal-target"><option value="V">Valence</option><option value="A">Arousal</option><option value="Vres">Valence (adjusted)</option><option value="Ares">Arousal (adjusted)</option></select></label>
-        <label>Show <select id="cal-mode"><option value="stl">Every month</option><option value="anomalies">Unusual months only</option></select></label>
+        <label>Measure <select id="cal-target"><option value="V">Valence</option><option value="A">Arousal</option></select></label>
       </div>
 
-      <div class="calendar-card card">
-        <div class="calendar-top">
-          <div>
-            <h3 id="cal-title">Month-by-month calendar</h3>
-            <p class="caption" id="cal-subtitle">Click a month: details appear on the right.</p>
-          </div>
-          <div class="legend" aria-label="Colour legend">
-            <span>lower</span><i class="swatch s-neg3"></i><i class="swatch s-neg1"></i><i class="swatch s-zero"></i><i class="swatch s-pos1"></i><i class="swatch s-pos3"></i><span>higher</span>
-            <span class="legend-missing"><i class="swatch s-missing"></i> chamber not sitting (fewer than 100 speeches)</span>
-          </div>
-        </div>
-        <div class="calendar-layout">
-          <div class="calendar-scroll"><div id="calendar" class="calendar" role="grid" aria-label="Interactive month calendar"></div></div>
+      <div class="card events-card">
+        <h3 class="events-title" id="anomalies-title">Unusual months</h3>
+        <p class="caption">Each dot is a month beyond three typical deviations from the chamber’s usual level.
+          Above the line: higher than usual; below: lower. Click a dot to see the event behind it.</p>
+        <div class="events-layout">
+          <div id="chart-anomalies" class="chart chart-lg chart-flat" role="img" aria-label="Unusual months by type of explanation"></div>
           <aside id="cal-detail" class="cal-detail" aria-live="polite">
-            <div class="cal-placeholder"><p>Select a month to see how unusual it was and the event behind it.</p></div>
+            <div class="cal-placeholder"><p>Click a dot to see the month, how unusual it was and the event behind it.</p></div>
           </aside>
         </div>
       </div>
-
-      <h3 class="sub-title" id="anomalies-title">Unusual months over time</h3>
-      <div id="chart-anomalies" class="chart chart-lg" role="img" aria-label="Unusual months by type of explanation"></div>
 
       <div class="case-controls" role="group" aria-label="Filter case studies">
         <button type="button" class="btn active" data-case-filter="all">All cases</button>
